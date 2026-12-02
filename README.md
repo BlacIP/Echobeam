@@ -44,11 +44,11 @@ npm run typecheck
 - [ ] Replace placeholder stock photos in `public/images/stock/` with real Echobeam work and team photos.
 - [ ] Fill the `[bracketed]` placeholders in `content/work/*.mdx`, and get client approval to be named.
 - [ ] Confirm the facts in `content/site.ts`: founding year, email, Instagram handle, address.
-- [ ] Copy `.env.example` to `.env` on the server and add the Resend key and inbox. Without a key, briefs are only logged to the server console.
+- [ ] Set up the contact form (Zoho Mail app password + Google Sheet backup) as Aeroplane environment variables. Follow [docs/contact-form-setup.md](docs/contact-form-setup.md). Until it's configured, briefs are only logged to the server console.
 - [ ] Have the privacy page reviewed (NDPA 2023).
 
-## Deploying to the VM
+## Deploying (Aeroplane)
 
-`next.config.ts` sets `output: "standalone"`. After `npm run build`, copy `public/` and `.next/static/` into `.next/standalone/`, then run `node .next/standalone/server.js` behind Nginx/Caddy. Full details are in [docs/site-architecture.md §7](docs/site-architecture.md#7-hosting-on-the-vm).
+Aeroplane on the Echobeam VM builds this repo from GitHub (`npm run build`) and runs `npm start`. Secrets are set as environment variables in Aeroplane, using the names in `.env.example`. The hosting setup and the plan for moving echobeamdigital.com off GitHub Pages are in [docs/site-architecture.md §7–8](docs/site-architecture.md#7-hosting-on-aeroplane-echobeam-vm).
 
 The old coming-soon page (`index.html`) is kept until launch. It isn't used by the Next.js app.

@@ -1,7 +1,7 @@
 "use server";
 
 import { z } from "zod";
-import { Resend } from "resend";
+import nodemailer from "nodemailer";
 
 export type BriefState = { status: "idle" | "success" | "error"; message?: string; errors?: Record<string, string> };
 
@@ -51,27 +51,71 @@ export async function submitBrief(_prev: BriefState, formData: FormData): Promis
   ];
   const text = `${lines.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n")}\n\n${b.message}`;
 
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
-    // Development fallback: no email provider configured yet.
-    console.info("[contact] New brief (RESEND_API_KEY not set, not emailed):\n" + text);
+  const emailReady = Boolean(process.env.SMTP_USER && process.env.SMTP_PASS);
+  const sheetReady = Boolean(process.env.SHEET_WEBHOOK_URL && process.env.SHEET_WEBHOOK_TOKEN);
+
+  if (!emailReady && !sheetReady) {
+    // Development fallback: nothing configured yet (see docs/contact-form-setup.md).
+    console.info("[contact] New brief (email and sheet not configured, only logged):\n" + text);
     return { status: "success" };
   }
 
-  try {
-    const resend = new Resend(apiKey);
-    const { error } = await resend.emails.send({
-      from: process.env.CONTACT_FROM ?? "Echobeam Website <onboarding@resend.dev>",
-      to: process.env.CONTACT_TO ?? "info@echobeamdigital.com",
-      replyTo: b.email,
-      subject: `New project brief — ${b.name}${b.company ? ` (${b.company})` : ""}`,
-      text,
-      html: `<pre style="font-family:system-ui,sans-serif;white-space:pre-wrap">${escape(text)}</pre>`,
-    });
-    if (error) throw new Error(error.message);
-    return { status: "success" };
-  } catch (err) {
-    console.error("[contact] Failed to send brief", err);
-    return { status: "error", message: "Something went wrong sending your brief. Please email or call us instead." };
-  }
+  // Deliver to Zoho inbox and Google Sheet in parallel. The brief counts as received if either succeeds.
+  const results = await Promise.allSettled([
+    emailReady ? sendEmail(b, text) : Promise.reject(new Error("email not configured")),
+    sheetReady ? saveToSheet(b) : Promise.reject(new Error("sheet not configured")),
+  ]);
+  results.forEach((r, i) => {
+    if (r.status === "rejected" && !String(r.reason).includes("not configured")) {
+      console.error(`[contact] ${i === 0 ? "Email" : "Sheet"} delivery failed`, r.reason);
+    }
+  });
+
+  if (results.some((r) => r.status === "fulfilled")) return { status: "success" };
+  return { status: "error", message: "Something went wrong sending your brief. Please email or call us instead." };
+}
+
+type Brief = z.infer<typeof brief>;
+
+/** Send the brief through Echobeam's Zoho Mail account (SMTP). */
+async function sendEmail(b: Brief, text: string) {
+  const port = Number(process.env.SMTP_PORT ?? 465);
+  const transport = nodemailer.createTransport({
+    host: process.env.SMTP_HOST ?? "smtppro.zoho.com",
+    port,
+    secure: port === 465,
+    auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+  });
+  await transport.sendMail({
+    from: `"Echobeam Website" <${process.env.SMTP_USER}>`,
+    to: process.env.CONTACT_TO ?? process.env.SMTP_USER,
+    replyTo: `"${b.name.replace(/"/g, "")}" <${b.email}>`,
+    subject: `New project brief — ${b.name}${b.company ? ` (${b.company})` : ""}`,
+    text,
+    html: `<pre style="font-family:system-ui,sans-serif;white-space:pre-wrap">${escape(text)}</pre>`,
+  });
+}
+
+/** Append the brief as a row in the Google Sheet (via its Apps Script web app). */
+async function saveToSheet(b: Brief) {
+  const res = await fetch(process.env.SHEET_WEBHOOK_URL!, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      token: process.env.SHEET_WEBHOOK_TOKEN,
+      submittedAt: new Date().toISOString(),
+      name: b.name,
+      email: b.email,
+      phone: b.phone ?? "",
+      company: b.company ?? "",
+      services: b.services.join(", "),
+      budget: b.budget ?? "",
+      timeline: b.timeline ?? "",
+      message: b.message,
+    }),
+    redirect: "follow",
+    signal: AbortSignal.timeout(10_000),
+  });
+  const body = (await res.json().catch(() => null)) as { ok?: boolean } | null;
+  if (!res.ok || !body?.ok) throw new Error(`Sheet webhook responded ${res.status}`);
 }

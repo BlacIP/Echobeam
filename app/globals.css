@@ -44,6 +44,67 @@ body {
   color: var(--color-ink);
 }
 
+/* --- Replace native browser UI (see memory: no native components) --- */
+
+/* Branded keyboard focus ring instead of the browser default.
+   In @layer base so component utilities can override it. */
+@layer base {
+  :focus {
+    outline: none;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px var(--color-accent);
+  }
+  .bg-ink :focus-visible,
+  .text-chalk :focus-visible {
+    outline-color: var(--color-accent);
+    box-shadow: none;
+  }
+  /* Form fields show focus with their underline turning solid ink, not a ring */
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+}
+
+/* No grey tap flash on mobile */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Form fields: brand caret, no autofill colouring */
+input,
+textarea {
+  caret-color: var(--color-ink);
+}
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill {
+  -webkit-text-fill-color: var(--color-ink);
+  -webkit-box-shadow: 0 0 0 1000px var(--color-bone) inset;
+  transition: background-color 9999s ease-out;
+}
+
+/* Thin on-brand scrollbar */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-ink) var(--color-bone);
+}
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bone);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-ink);
+}
+
 @layer components {
   .container-x {
     width: 100%;

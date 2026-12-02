@@ -11,7 +11,7 @@ Related: [brand/echobeam-design-language.md](../brand/echobeam-design-language.m
 | Framework | Next.js (App Router) + TypeScript | Pages are pre-rendered, so search engines and link previews (WhatsApp, LinkedIn) can read them. The site also shows off Echobeam's web-build service. |
 | Content | MDX for case studies and journal posts | No CMS for now. Once the site is live, decide which areas need one (e.g. Sanity Studio). |
 | Structured data | Typed `.ts` files (services, packages, sectors, clients) | Kept separate from MDX so it can move into a CMS later. |
-| Hosting | Echobeam's own VM | See [Hosting on the VM](#7-hosting-on-the-vm). |
+| Hosting | Aeroplane on Echobeam's VM | See [Hosting on Aeroplane](#7-hosting-on-aeroplane-echobeam-vm) and the [launch plan](#8-launch-plan-from-github-pages-to-aeroplane). |
 | Design | Echobeam design language | Plus the nexierge.io-inspired touches: faint grid lines, selection-frame handles, highlighter accent, mono micro-labels. |
 
 ## 1. Sitemap
@@ -75,7 +75,7 @@ Brief form (services checklist, budget range, timeline, message) plus phone, Wha
 | Fonts | `next/font`: Inter Tight, Inter, Geist Mono | Self-hosted and fast. Geist Mono is for micro-labels only. |
 | Motion | Framer Motion + Lenis | Rise/settle animations, smooth scrolling |
 | Content | MDX compiled with the official `@mdx-js/mdx` + a small typed loader (`lib/work.ts`, gray-matter + zod) | A missing field fails the build instead of breaking a page. Chosen over Velite during the build because it has fewer moving parts. |
-| Forms | Server Action → transactional email (e.g. Resend or the VM's SMTP), honeypot + Cloudflare Turnstile | Briefs land in the inbox, no separate backend |
+| Forms | Server Action → Zoho Mail (SMTP via nodemailer) + Google Sheet backup (Apps Script web app), honeypot spam trap | Briefs land in info@ and in a lead-tracking sheet, with no separate backend. Setup: [contact-form-setup.md](contact-form-setup.md) |
 | Images | `next/image` with `sharp` on the server | Resized, modern formats |
 | SEO | Metadata API, generated OG images, `sitemap.xml`, `robots.txt`, LocalBusiness JSON-LD | Proper Google and social previews |
 
@@ -154,23 +154,36 @@ featured: true
 
 The current coming-soon `index.html` stays live until launch day.
 
-## 7. Hosting on the VM
+## 7. Hosting on Aeroplane (Echobeam VM)
 
-Next.js runs on the VM as a Node.js server. A server (not a static export) is needed for the contact form, image optimisation and on-demand OG images.
+The site runs on **Aeroplane**, the deploy platform on Echobeam's VM. The personal portfolio (bioluwatife.com) is deployed the same way.
 
+```text
+GitHub (BlacIP/Echobeam) → Aeroplane build container: npm install, npm run build
+                         → Aeroplane app container:   npm start  (next start -H 0.0.0.0, PORT from Aeroplane)
+Cloudflare DNS → Aeroplane → app
 ```
-Internet → Nginx (or Caddy) :443, TLS via Let's Encrypt
-              → Next.js (node .next/standalone/server.js) :3000, kept alive by PM2/systemd (or Docker)
-```
 
-- **Build output:** `output: 'standalone'` in `next.config`. This produces a small self-contained server folder.
-- **Process manager:** PM2 or a systemd service restarts the app on crash or reboot. Docker is an option if the VM already uses it.
-- **Reverse proxy:** Nginx or Caddy handles HTTPS, gzip/brotli and long cache headers for `/_next/static`.
-- **Deploys:** push to `main` → GitHub Actions builds → copies the build to the VM over SSH → restarts the service. Manual `git pull && npm run build` also works to start with.
-- **Previews:** optional. A `staging.echobeamdigital.com` running the `develop` branch on the same VM.
+- **No server setup.** Nginx, PM2 and SSL are handled by Aeroplane and Cloudflare, and there is no `output: "standalone"` build.
+- **Secrets** (Zoho SMTP and the Google Sheet webhook) are added as environment variables in Aeroplane's app settings, not as a `.env` file. The variable names are listed in [`.env.example`](../.env.example).
+- **No database,** so Aeroplane's build container restriction (no private database hostname during builds) doesn't apply. Every page except `/contact` is prerendered at build time.
+- **Deploys:** push to the branch Aeroplane watches, and Aeroplane builds and restarts the app.
+- **Outbound email:** the VM must allow outgoing SMTP on port 465 (or 587) for Zoho.
+
+## 8. Launch plan: from GitHub Pages to Aeroplane
+
+Today, **echobeamdigital.com is served by GitHub Pages**: a legacy build of this repo's `main` branch (root `index.html`, the coming-soon page), with the custom domain `echobeamdigital.com` and Cloudflare proxying in front.
+
+> **Don't merge the Next.js site into `main` until cutover day.** GitHub Pages rebuilds `main` with Jekyll on every push. It would try to process the new files, and the MDX frontmatter can break that build.
+
+1. **Test deploy.** In Aeroplane, create an app from `BlacIP/Echobeam` on the `feat/nextjs-website` branch with a test domain, e.g. `new.echobeamdigital.com`. The `*` wildcard is DNS-only, so it reaches Aeroplane. Add the environment variables, then check every page and send a test brief.
+2. **Add the real domains in Aeroplane:** `echobeamdigital.com` and `www.echobeamdigital.com`.
+3. **Switch DNS in Cloudflare:** point the apex and `www` records away from GitHub Pages (`185.199.108–111.153` / `blacip.github.io`) to the Aeroplane server, using the same record type and proxy setting as the other Aeroplane public sites. Check that the site loads on both.
+4. **Turn off GitHub Pages:** in the repo, go to **Settings → Pages**, remove the custom domain, then set **Source → None** (or run `gh api -X DELETE repos/BlacIP/Echobeam/pages`).
+5. **Merge to `main`,** point Aeroplane at `main`, and delete the old `index.html` and `echobeam-logo.png`.
+6. **Purge the Cloudflare cache** ("Purge everything") so no visitor gets the old coming-soon page.
 
 ## Open questions
 
-1. VM details: OS (e.g. Ubuntu version), and whether Nginx, Docker or Node are already installed.
-2. Which 3–6 projects launch as case studies (candidates: Credo Developer, eTranzact, Onitiri).
-3. Which inbox receives project briefs, and whether the VM has SMTP or we use a transactional email service.
+1. Which 3–6 projects launch as case studies (candidates: Credo Developer, eTranzact, Onitiri).
+2. Test subdomain name (suggested: `new.echobeamdigital.com`).

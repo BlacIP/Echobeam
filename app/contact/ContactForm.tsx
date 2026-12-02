@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { submitBrief, type BriefState } from "@/app/contact/actions";
 import { cx } from "@/components/ui/primitives";
+import { Select } from "@/components/ui/Select";
 
 const budgets = ["Under ₦500k", "₦500k – ₦2m", "₦2m – ₦5m", "₦5m+", "Not sure yet"];
 const timelines = ["ASAP", "Within a month", "1–3 months", "Flexible"];
@@ -62,7 +63,7 @@ export function ContactForm({
           {services.map((s) => (
             <label key={s.slug} className="cursor-pointer">
               <input type="checkbox" name="services" value={s.title} defaultChecked={s.slug === defaultService} className="peer sr-only" />
-              <span className="inline-flex rounded-full border border-ink/25 px-4 py-2 text-sm transition-colors peer-checked:border-ink peer-checked:bg-ink peer-checked:text-chalk peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2">
+              <span className="inline-flex rounded-full border border-ink/25 px-4 py-2 text-sm transition-colors peer-checked:border-ink peer-checked:bg-ink peer-checked:text-chalk peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-ink peer-focus-visible:shadow-[0_0_0_6px_var(--color-accent)]">
                 {s.title}
               </span>
             </label>
@@ -71,20 +72,8 @@ export function ContactForm({
       </fieldset>
 
       <div className="grid gap-8 sm:grid-cols-2">
-        <label className="block">
-          <span className="eyebrow text-muted">Budget</span>
-          <select name="budget" className={cx(field, "cursor-pointer")} defaultValue="">
-            <option value="" disabled>Select a range</option>
-            {budgets.map((b) => <option key={b}>{b}</option>)}
-          </select>
-        </label>
-        <label className="block">
-          <span className="eyebrow text-muted">Timeline</span>
-          <select name="timeline" className={cx(field, "cursor-pointer")} defaultValue="">
-            <option value="" disabled>Select a timeline</option>
-            {timelines.map((t) => <option key={t}>{t}</option>)}
-          </select>
-        </label>
+        <Select name="budget" label="Budget" options={budgets} placeholder="Select a range" />
+        <Select name="timeline" label="Timeline" options={timelines} placeholder="Select a timeline" />
       </div>
 
       <label className="block">
@@ -94,7 +83,7 @@ export function ContactForm({
           rows={5}
           required
           defaultValue={defaultPackage ? `I’m interested in the ${defaultPackage} package.\n\n` : ""}
-          className={cx(field, "resize-y")}
+          className={cx(field, "resize-none")}
           aria-invalid={!!state.errors?.message}
         />
         {err("message")}
