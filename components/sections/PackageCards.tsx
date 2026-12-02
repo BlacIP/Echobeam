@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Eyebrow, TwoTone, cx } from "@/components/ui/primitives";
+import { TwoTone, cx } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/Reveal";
 import type { Package } from "@/content/packages";
 
@@ -9,7 +9,6 @@ export function PackageCards({ items, showHeader = true }: { items: Package[]; s
       <div className="container-x">
         {showHeader && (
           <div className="space-y-6">
-            <Reveal><Eyebrow>Ways to work with us</Eyebrow></Reveal>
             <Reveal index={1}><TwoTone lead="Pick the shape" follow="that fits." /></Reveal>
           </div>
         )}

@@ -6,7 +6,6 @@ import { HighlightBand } from "@/components/sections/HighlightBand";
 import { PackageCards } from "@/components/sections/PackageCards";
 import { Sectors } from "@/components/sections/Sectors";
 import { ClosingCTA } from "@/components/sections/ClosingCTA";
-import { pillars } from "@/content/services";
 import { packages } from "@/content/packages";
 import { getAllWork } from "@/lib/work";
 
@@ -16,7 +15,7 @@ export default async function HomePage() {
     <>
       <Hero />
       <Intro />
-      <ServiceRows services={pillars} />
+      <ServiceRows />
       <FeaturedWork items={featured} />
       <HighlightBand />
       <PackageCards items={packages} />

@@ -43,14 +43,20 @@ Related: [site-architecture.md](site-architecture.md) · [brand/echobeam-design-
   - On-the-day management
   - Product launches, pop-ups & roadshows
 
-## 4. Merch & Gifting
-*Branded things people keep, delivered to the people who matter.*
+## 4. Branded Merchandise & Print
+*Branded things people keep, made to your standard.* Making the items: one-off production, delivered in bulk to the client's office or event.
 - Business stationery: cards, letterheads, ID cards, notepads
 - Brochures, flyers, event stationery and programmes
 - Branded merch: apparel, caps, bags, bottles, pens, fans, calendars
-- Kits: staff onboarding, conference and delegate, festive and year-end client gifts
+- Signage and roll-ups
+- Gift kit items and packaging
 - Sourcing, customisation & sample approval
-- Kit assembly & personalisation
+- Names & personalisation
+
+### 4.1 Corporate Gifting (focus page)
+*Gifting, handled end to end.* Getting gifts to people: an ongoing programme, delivered to each recipient. The kit items themselves are made by Branded Merchandise & Print, and each page links to the other.
+- Kits: staff onboarding, conference and delegate, festive and year-end client gifts
+- Kit assembly & personal notes
 - Stock storage
 - Scheduled sends (new hires, birthdays, anniversaries, festive seasons)
 - Delivery to each recipient, with tracking *(new: needs a dispatch partner in Lagos and a courier for other cities)*

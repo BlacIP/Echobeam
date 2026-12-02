@@ -24,7 +24,7 @@ export function ContactForm({
   if (state.status === "success") {
     return (
       <div className="rounded-3xl bg-ink p-10 text-chalk" role="status">
-        <p className="eyebrow text-accent">Brief received</p>
+        <p className="text-sm text-accent">Brief received</p>
         <p className="t-h2 mt-4">Thank you. <span className="text-accent">We’ll be in touch.</span></p>
         <p className="mt-4 text-mist">We usually reply within one working day.</p>
       </div>
@@ -38,27 +38,27 @@ export function ContactForm({
     <form action={action} className="space-y-10" noValidate>
       <div className="grid gap-8 sm:grid-cols-2">
         <label className="block">
-          <span className="eyebrow text-muted">Name *</span>
+          <span className="text-sm text-muted">Name *</span>
           <input name="name" required autoComplete="name" className={field} aria-invalid={!!state.errors?.name} />
           {err("name")}
         </label>
         <label className="block">
-          <span className="eyebrow text-muted">Email *</span>
+          <span className="text-sm text-muted">Email *</span>
           <input name="email" type="email" required autoComplete="email" className={field} aria-invalid={!!state.errors?.email} />
           {err("email")}
         </label>
         <label className="block">
-          <span className="eyebrow text-muted">Phone / WhatsApp</span>
+          <span className="text-sm text-muted">Phone / WhatsApp</span>
           <input name="phone" type="tel" autoComplete="tel" className={field} />
         </label>
         <label className="block">
-          <span className="eyebrow text-muted">Company</span>
+          <span className="text-sm text-muted">Company</span>
           <input name="company" autoComplete="organization" className={field} />
         </label>
       </div>
 
       <fieldset>
-        <legend className="eyebrow text-muted">What do you need?</legend>
+        <legend className="text-sm text-muted">What do you need?</legend>
         <div className="mt-4 flex flex-wrap gap-2">
           {services.map((s) => (
             <label key={s.slug} className="cursor-pointer">
@@ -77,7 +77,7 @@ export function ContactForm({
       </div>
 
       <label className="block">
-        <span className="eyebrow text-muted">Tell us about the project *</span>
+        <span className="text-sm text-muted">Tell us about the project *</span>
         <textarea
           name="message"
           rows={5}

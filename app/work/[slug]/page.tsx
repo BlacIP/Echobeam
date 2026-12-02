@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowIcon, Eyebrow } from "@/components/ui/primitives";
+import { ArrowIcon } from "@/components/ui/primitives";
 import { Reveal, Settle } from "@/components/ui/Reveal";
 import { ClosingCTA } from "@/components/sections/ClosingCTA";
 import { mdxComponents } from "@/components/mdx/MdxComponents";
@@ -53,7 +53,6 @@ export default async function WorkDetailPage({ params }: Props) {
         </Settle>
         <div aria-hidden className="scrim absolute inset-0" />
         <div className="container-x relative pb-14 pt-32 md:pb-20">
-          <Reveal><p className="eyebrow text-accent">Case study · {meta.client}</p></Reveal>
           <Reveal index={1}><h1 className="t-display mt-6 max-w-[16ch]">{meta.title}</h1></Reveal>
           <Reveal index={2}><p className="t-lead mt-6 max-w-2xl text-mist">{meta.summary}</p></Reveal>
         </div>
@@ -63,7 +62,7 @@ export default async function WorkDetailPage({ params }: Props) {
         <dl className="container-x grid grid-cols-2 gap-6 py-10 md:grid-cols-4">
           {facts.map((f) => (
             <div key={f.label}>
-              <dt className="eyebrow text-muted">{f.label}</dt>
+              <dt className="text-sm text-muted">{f.label}</dt>
               <dd className="mt-2 font-display text-lg font-semibold">{f.value}</dd>
             </div>
           ))}
@@ -82,7 +81,6 @@ export default async function WorkDetailPage({ params }: Props) {
         <section className="relative z-10 border-t border-line">
           <Link href={`/work/${next.slug}`} className="container-x group flex items-center justify-between gap-6 py-14">
             <div>
-              <Eyebrow>Next project</Eyebrow>
               <p className="t-h2 mt-4">{next.client}</p>
             </div>
             <ArrowIcon className="size-10 transition-transform group-hover:translate-x-2" />

@@ -25,7 +25,7 @@ echobeamdigital.com
 │   ├── /services/digital        Digital
 │   ├── /services/campaigns      Campaigns & Activations
 │   ├── /services/events         Events (focus page)
-│   ├── /services/merch          Merch & Print
+│   ├── /services/merch          Branded Merchandise & Print
 │   └── /services/gifting        Gifting (focus page)
 ├── /work                  Case studies, filterable by service
 │   └── /work/[project]          One case study (MDX)

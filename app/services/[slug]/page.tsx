@@ -1,8 +1,10 @@
+import { IncludedSection, includedList, includedRow } from "@/components/sections/IncludedSection";
+import { GiftingDetails } from "./GiftingDetails";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Button, Eyebrow, TwoTone, cx } from "@/components/ui/primitives";
+import { Button, TwoTone, cx } from "@/components/ui/primitives";
 import { Reveal, Settle } from "@/components/ui/Reveal";
 import { WorkCard } from "@/components/sections/WorkCard";
 import { ClosingCTA } from "@/components/sections/ClosingCTA";
@@ -13,7 +15,8 @@ import { getAllWork } from "@/lib/work";
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return services.map((s) => ({ slug: s.slug }));
+  // Branded Merchandise & Print has its own landing page at app/services/merch
+  return services.filter((s) => s.slug !== "merch").map((s) => ({ slug: s.slug }));
 }
 
 export const dynamicParams = false;
@@ -48,7 +51,6 @@ export default async function ServicePage({ params }: Props) {
           </Settle>
         </div>
         <div className="flex flex-col justify-end gap-8 px-[clamp(1.25rem,4vw,4rem)] pb-14 pt-28 lg:pb-20 lg:pt-40">
-          <Reveal><Eyebrow>{service.number} — {service.title}</Eyebrow></Reveal>
           <Reveal index={1}>
             <TwoTone as="h1" lead={service.statement.lead} follow={service.statement.follow} className="t-display" breakLine />
           </Reveal>
@@ -57,32 +59,35 @@ export default async function ServicePage({ params }: Props) {
         </div>
       </section>
 
-      {/* What's included */}
-      <section className="relative z-10 py-24 md:py-32">
-        <div className="container-x grid gap-12 lg:grid-cols-12">
-          <div className="space-y-6 lg:col-span-4">
-            <Reveal><Eyebrow>What’s included</Eyebrow></Reveal>
-            <Reveal index={1}><TwoTone lead="Everything" follow="you need." className="t-h2" breakLine /></Reveal>
-          </div>
-          <Reveal index={1} className="lg:col-span-8">
-            <ul className="grid border-b border-line sm:grid-cols-2 sm:gap-x-10">
-              {service.items.map((item) => (
-                <li key={item} className="t-body border-t border-line py-4">{item}</li>
-              ))}
-            </ul>
-          </Reveal>
-        </div>
-      </section>
+      <IncludedSection>
+        <ul className={includedList}>
+          {service.items.map((item) => <li key={item} className={includedRow}>{item}</li>)}
+        </ul>
+        {service.crossLink && (
+          <Link
+            href={`/services/${service.crossLink.slug}`}
+            className="group mt-8 flex flex-col gap-2 rounded-3xl bg-paper p-6 sm:flex-row sm:items-center sm:justify-between md:p-7"
+          >
+            <span className="t-body text-muted">{service.crossLink.text}</span>
+            <span className="inline-flex items-center gap-2 font-medium text-ink">
+              <span aria-hidden className="inline-block size-1.5 bg-ink transition-colors group-hover:bg-accent" />
+              <span className="underline-offset-4 group-hover:underline">{service.crossLink.label}</span>
+            </span>
+          </Link>
+        )}
+      </IncludedSection>
 
+      {slug === "gifting" ? (
+        <GiftingDetails steps={service.steps} related={related} pkg={pkg} others={others} />
+      ) : (<>
       {/* How we work */}
       <section className="relative z-10 bg-ink py-24 text-chalk md:py-32">
         <div className="container-x">
-          <Reveal><Eyebrow tone="dark">How we work</Eyebrow></Reveal>
           <Reveal index={1} className="mt-6"><TwoTone lead="A clear path," follow="start to finish." tone="dark" /></Reveal>
           <ol className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {service.steps.map((step, i) => (
               <Reveal as="li" key={step.title} index={i} className="rounded-3xl bg-ink-2 p-7">
-                <p className="eyebrow text-accent">0{i + 1}</p>
+                <p className="text-sm text-accent">0{i + 1}</p>
                 <p className="t-h3 mt-3">{step.title}</p>
                 <p className="mt-3 text-mist">{step.text}</p>
               </Reveal>
@@ -95,7 +100,6 @@ export default async function ServicePage({ params }: Props) {
       {related.length > 0 && (
         <section className="relative z-10 py-24 md:py-32">
           <div className="container-x">
-            <Reveal><Eyebrow>Related work</Eyebrow></Reveal>
             <div className="mt-10 grid gap-12 md:grid-cols-2">
               {related.map((w, i) => (
                 <Reveal key={w.slug} index={i}><WorkCard work={w} /></Reveal>
@@ -111,7 +115,6 @@ export default async function ServicePage({ params }: Props) {
           {pkg && (
             <Reveal className="lg:col-span-5">
               <div className="rounded-3xl bg-ink p-8 text-chalk md:p-10">
-                <p className="eyebrow text-accent">Recommended package</p>
                 <p className="t-h2 mt-4">{pkg.name}</p>
                 <p className="mt-2 text-mist">{pkg.for} · {pkg.tag}</p>
                 <ul className="mt-6">
@@ -126,7 +129,6 @@ export default async function ServicePage({ params }: Props) {
             </Reveal>
           )}
           <div className={cx(pkg ? "lg:col-span-7" : "lg:col-span-12")}>
-            <Reveal><Eyebrow>Explore more</Eyebrow></Reveal>
             <ul className="mt-6 border-b border-line">
               {others.map((s, i) => (
                 <Reveal as="li" key={s.slug} index={i} className="border-t border-line">
@@ -141,6 +143,7 @@ export default async function ServicePage({ params }: Props) {
         </div>
       </section>
 
+      </>)}
       <ClosingCTA />
     </>
   );

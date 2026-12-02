@@ -7,8 +7,8 @@ export function Hero() {
     <section className="relative z-10 flex min-h-[100svh] items-end overflow-hidden bg-ink text-chalk">
       <Settle className="absolute inset-0">
         <Image
-          src="/images/stock/hero-lagos-team.jpg"
-          alt="Team meeting around a table in a bright Lagos office"
+          src="/images/hero/launch-stage.jpg"
+          alt="Speaker presenting on a designed event stage to a live audience at a brand launch"
           fill
           priority
           sizes="100vw"
@@ -18,11 +18,8 @@ export function Hero() {
       <div aria-hidden className="scrim absolute inset-0" />
 
       <div className="container-x relative pb-12 pt-32 md:pb-20">
-        <Reveal>
-          <p className="eyebrow text-accent">Brand studio · Lagos, Nigeria</p>
-        </Reveal>
         <Reveal index={1}>
-          <SelectionFrame tone="dark" className="mt-6 inline-block px-5 py-4 md:px-8 md:py-6">
+          <SelectionFrame tone="dark" className="inline-block px-5 py-4 md:px-8 md:py-6">
             <h1 className="t-display max-w-[14ch]">
               We build brands and bring them <span className="text-accent">to life.</span>
             </h1>

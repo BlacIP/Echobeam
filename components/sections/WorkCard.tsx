@@ -18,7 +18,7 @@ export function WorkCard({ work, large = false }: { work: WorkMeta; large?: bool
       </div>
       <div className="mt-5 flex items-start justify-between gap-6">
         <div>
-          <p className="eyebrow text-muted">{work.client} · {work.year}</p>
+          <p className="text-sm text-muted">{work.client} · {work.year}</p>
           <p className="t-h3 mt-2">{work.title}</p>
         </div>
       </div>

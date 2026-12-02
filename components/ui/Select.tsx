@@ -88,7 +88,7 @@ export function Select({
 
   return (
     <div ref={rootRef} className="relative">
-      <span id={`${id}-label`} className="eyebrow text-muted">{label}</span>
+      <span id={`${id}-label`} className="text-sm text-muted">{label}</span>
       <input type="hidden" name={name} value={value} />
       <button
         ref={buttonRef}

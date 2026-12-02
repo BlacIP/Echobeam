@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Privacy", robots: { index: false } }
 export default function PrivacyPage() {
   return (
     <>
-      <PageHeader eyebrow="Privacy" lead="Your information," follow="handled with care." />
+      <PageHeader lead="Your information," follow="handled with care." />
       <section className="relative z-10 pb-24 md:pb-36">
         <div className="container-x max-w-3xl space-y-6 text-muted t-body">
           <p>When you send us a brief through this website, we collect the details you enter — your name, email, phone number, company and project information — so we can reply to you and prepare a proposal.</p>

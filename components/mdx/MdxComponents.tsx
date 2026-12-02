@@ -19,7 +19,7 @@ function ImageFull({ src, alt, caption }: { src: string; alt: string; caption?: 
       <div className="relative aspect-[16/9] overflow-hidden rounded-3xl bg-paper">
         <Image src={src} alt={alt} fill sizes="(min-width: 1024px) 70vw, 100vw" className="object-cover" />
       </div>
-      {caption && <figcaption className="eyebrow mt-3 text-muted">{caption}</figcaption>}
+      {caption && <figcaption className="text-sm mt-3 text-muted">{caption}</figcaption>}
     </figure>
   );
 }
@@ -28,7 +28,7 @@ function Quote({ author, children }: { author: string; children: ReactNode }) {
   return (
     <figure className="my-14 border-t-2 border-ink pt-8">
       <blockquote className="t-h3 max-w-[28ch]">“{children}”</blockquote>
-      <figcaption className="eyebrow mt-5 text-muted">{author}</figcaption>
+      <figcaption className="text-sm mt-5 text-muted">{author}</figcaption>
     </figure>
   );
 }

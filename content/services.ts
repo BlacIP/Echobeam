@@ -4,7 +4,10 @@ export type ServiceSlug = "brand" | "digital" | "campaigns" | "events" | "merch"
 
 export type Service = {
   slug: ServiceSlug;
-  number: string;
+  /** Pillars only (01–04). Focus pages are unnumbered and sit under their parent. */
+  number?: string;
+  /** Focus pages: the pillar they belong to */
+  parent?: ServiceSlug;
   title: string;
   /** Short line used in lists and cards */
   short: string;
@@ -15,6 +18,8 @@ export type Service = {
   items: string[];
   steps: { title: string; text: string }[];
   packageSlug: string;
+  /** Optional pointer to a sibling service, shown under "What's included" */
+  crossLink?: { text: string; label: string; slug: ServiceSlug };
   /** Pillars appear on the home index; focus pages sit under a pillar */
   kind: "pillar" | "focus";
 };
@@ -82,7 +87,7 @@ export const services: Service[] = [
     slug: "campaigns",
     number: "03",
     title: "Campaigns & Activations",
-    short: "Social, motion, out-of-home and events.",
+    short: "Social, motion, out-of-home and activations.",
     statement: { lead: "Seen, shared", follow: "and remembered." },
     intro:
       "One idea carried across your feed, your billboard, your vehicles and your stand — designed, produced and installed by one team.",
@@ -111,11 +116,11 @@ export const services: Service[] = [
   {
     slug: "merch",
     number: "04",
-    title: "Merch & Gifting",
-    short: "Branded goods, kits and delivery to every door.",
+    title: "Branded Merchandise & Print",
+    short: "Branded stationery, apparel and print, made to your standard.",
     statement: { lead: "Things people", follow: "actually keep." },
     intro:
-      "Branded stationery, apparel and gifts — sourced, sampled and made to your standard, then packed and delivered to the people who matter.",
+      "We design, produce and deliver branded apparel, welcome kits and print for your team, your customers and your events.",
     image: { src: "/images/stock/corporate-stationery.jpg", alt: "Blank corporate stationery flat lay" },
     items: [
       "Business stationery",
@@ -126,22 +131,25 @@ export const services: Service[] = [
       "Notepads & calendars",
       "Signage & roll-ups",
       "Corporate gift kits",
-      "Sourcing & samples",
-      "Kit personalisation",
     ],
     steps: [
       { title: "Brief", text: "Quantities, budget, timeline and who it is for." },
       { title: "Design & sample", text: "Artwork and samples for your approval." },
       { title: "Produce", text: "Quality-checked production." },
-      { title: "Deliver", text: "To your office, your event, or every recipient." },
+      { title: "Deliver", text: "In bulk, to your office or your event." },
     ],
-    packageSlug: "gifting-partner",
+    packageSlug: "brand-partner",
+    crossLink: {
+      text: "Need it delivered to each person, on a schedule?",
+      label: "See Corporate Gifting",
+      slug: "gifting",
+    },
     kind: "pillar",
   },
   {
     slug: "events",
-    number: "03.1",
-    title: "Events & Activations",
+    parent: "campaigns",
+    title: "Events",
     short: "From concept to the last guest out.",
     statement: { lead: "From concept to", follow: "the last guest out." },
     intro:
@@ -169,13 +177,13 @@ export const services: Service[] = [
   },
   {
     slug: "gifting",
-    number: "04.1",
+    parent: "merch",
     title: "Corporate Gifting",
     short: "Gifting, handled end to end.",
     statement: { lead: "Gifting,", follow: "handled end to end." },
     intro:
       "Tell us who it is for and when. We design the kit, pack it, store your stock, send it on schedule and deliver to each recipient — then report back.",
-    image: { src: "/images/stock/gift-boxes.jpg", alt: "Colourful wrapped gift boxes with ribbons" },
+    image: { src: "/images/merch-selection/packing.webp", alt: "Hands arranging branded items in an open gift box" },
     items: [
       "Kit design",
       "Assembly & personal notes",
@@ -200,3 +208,5 @@ export const services: Service[] = [
 
 export const pillars = services.filter((s) => s.kind === "pillar");
 export const getService = (slug: string) => services.find((s) => s.slug === slug);
+/** Focus pages that sit under a pillar */
+export const childrenOf = (slug: ServiceSlug) => services.filter((s) => s.parent === slug);

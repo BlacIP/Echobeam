@@ -22,17 +22,17 @@ export function ClosingCTA() {
         </Reveal>
         <Reveal index={1} className="mt-12 grid gap-10 border-t border-chalk/20 pt-8 md:grid-cols-4">
           <div>
-            <p className="eyebrow text-accent">Talk to us</p>
+            <p className="text-sm text-accent">Talk to us</p>
             <a href={site.contact.phoneHref} className="mt-3 block t-body hover:text-accent">{site.contact.phone}</a>
             <a href={`mailto:${site.contact.email}`} className="block t-body hover:text-accent">{site.contact.email}</a>
           </div>
           <div>
-            <p className="eyebrow text-accent">Online</p>
+            <p className="text-sm text-accent">Online</p>
             <a href={site.contact.instagramHref} target="_blank" rel="noreferrer" className="mt-3 block t-body hover:text-accent">{site.contact.instagram}</a>
             <a href={site.contact.whatsappHref} target="_blank" rel="noreferrer" className="block t-body hover:text-accent">WhatsApp</a>
           </div>
           <div>
-            <p className="eyebrow text-accent">Studio</p>
+            <p className="text-sm text-accent">Studio</p>
             <p className="mt-3 t-body">{site.contact.address.slice(0, 2).join(", ")}</p>
           </div>
           <div className="flex items-end md:justify-end">
