@@ -1,0 +1,3 @@
+- [Echobeam design language](echobeam-design-language.md) — approved modern editorial style (ink/bone/yellow, Inter Tight) for all studio design standards
+- [Echobeam website stack](echobeam-website-stack.md) — Next.js + MDX, CMS deferred until site is live; architecture review before build
+- [Echobeam service model](echobeam-service-model.md) — decided pillars, web/motion in-house, social folded into Campaigns
