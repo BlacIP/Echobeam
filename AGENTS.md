@@ -45,6 +45,7 @@ Next.js ships version-matched docs in `node_modules/next/dist/docs/`. Read those
 | Contact form → Zoho mail + Google Sheet | `docs/contact-form-setup.md` |
 | Company profile 2026 (PDF + PPTX) | `docs/profile/` |
 | Worklog (dated history) | `docs/WORKLOG.md` |
+| Spare licensed images (not deployed) | `assets/unused/` |
 | Claude's memory snapshot | `docs/claude-memory/` |
 
 ## 4. Design language (non-negotiable)

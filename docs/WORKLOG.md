@@ -10,6 +10,10 @@ For each entry, record:
 
 The current state and the rules live in [../AGENTS.md](../AGENTS.md). This file is the history.
 
+## 2026-12-03 — Pushed, merged to main, spare images archived
+
+Committed all outstanding work (`e2d98e7`) and merged it to `main` through PR #2. Unused images were left out of `public/` and moved into `assets/unused/`, at the owner's choice to keep them as spares that aren't deployed. That folder holds the hero runner-up, the first merch photo batch and four unused merch-selection photos, and has its own README.
+
 ## 2026-12-03 — Corporate Gifting design review
 
 Reviewed the full page on desktop and mobile. Simplified its focus-page label, changed the process cards to numbered editorial rows, kept both fulfilment photos at their natural proportions and paired the related work with the monthly package. The included-services layout and bottom-aligned hero remain in place.
