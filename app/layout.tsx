@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: site.name,
     locale: "en_NG",
-    images: [{ url: "/images/stock/hero-lagos-team.jpg", width: 1920, height: 1280, alt: site.tagline }],
+    images: [{ url: "/images/hero/launch-stage.jpg", width: 2400, height: 1600, alt: site.tagline }],
   },
   twitter: { card: "summary_large_image" },
 };

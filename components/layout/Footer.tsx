@@ -13,7 +13,7 @@ export function Footer() {
         </div>
 
         <div className="md:col-span-2">
-          <p className="eyebrow text-accent">Services</p>
+          <p className="text-sm text-accent">Services</p>
           <ul className="mt-4 space-y-2 text-mist">
             {pillars.map((s) => (
               <li key={s.slug}>
@@ -26,7 +26,7 @@ export function Footer() {
         </div>
 
         <div className="md:col-span-2">
-          <p className="eyebrow text-accent">Studio</p>
+          <p className="text-sm text-accent">Studio</p>
           <ul className="mt-4 space-y-2 text-mist">
             {[...site.nav.slice(1), { label: "Contact", href: "/contact" }].map((item) => (
               <li key={item.href}>
@@ -39,7 +39,7 @@ export function Footer() {
         </div>
 
         <div className="md:col-span-4">
-          <p className="eyebrow text-accent">Talk to us</p>
+          <p className="text-sm text-accent">Talk to us</p>
           <ul className="mt-4 space-y-2 text-mist">
             <li><a href={site.contact.phoneHref} className="hover:text-chalk">{site.contact.phone}</a></li>
             <li><a href={`mailto:${site.contact.email}`} className="hover:text-chalk">{site.contact.email}</a></li>

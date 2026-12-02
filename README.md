@@ -2,9 +2,11 @@
 
 The Echobeam studio website: Next.js (App Router) + Tailwind + MDX. Hosted on Echobeam's own VM.
 
+- **Agents / new contributors start here:** [AGENTS.md](AGENTS.md)
 - Design rules: [brand/echobeam-design-language.md](brand/echobeam-design-language.md)
 - Architecture and hosting: [docs/site-architecture.md](docs/site-architecture.md)
 - Services content source: [docs/service-model.md](docs/service-model.md)
+- Company profile 2026 (PDF + PPTX): [docs/profile/](docs/profile/)
 
 ## Run it locally
 
@@ -27,6 +29,7 @@ npm run typecheck
 |---|---|
 | Contact details, sectors, clients, values | `content/site.ts` |
 | The six services (copy, lists, steps, images) | `content/services.ts` |
+| Branded Merchandise & Print landing page (range, print list, use cases) | `content/merch.ts` |
 | Packages | `content/packages.ts` |
 | Case studies | `content/work/*.mdx` (one file each) |
 | Images | `public/images/` |

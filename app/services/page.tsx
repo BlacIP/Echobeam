@@ -3,7 +3,6 @@ import { PageHeader } from "@/components/sections/PageHeader";
 import { ServiceRows } from "@/components/sections/ServiceRows";
 import { PackageCards } from "@/components/sections/PackageCards";
 import { ClosingCTA } from "@/components/sections/ClosingCTA";
-import { services } from "@/content/services";
 import { packages } from "@/content/packages";
 
 export const metadata: Metadata = {
@@ -15,12 +14,11 @@ export default function ServicesPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Services"
         lead="One studio."
         follow="Every touchpoint."
         intro="We design it, produce it and deliver it. Take one service, or let us handle the whole journey from strategy to the last delivery."
       />
-      <ServiceRows services={services} eyebrow="All services" lead="Six ways" follow="we can help." />
+      <ServiceRows lead="Four disciplines." follow="Two specialities." />
       <PackageCards items={packages} />
       <ClosingCTA />
     </>

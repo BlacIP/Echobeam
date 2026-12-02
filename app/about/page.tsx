@@ -3,7 +3,6 @@ import Image from "next/image";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { Sectors } from "@/components/sections/Sectors";
 import { ClosingCTA } from "@/components/sections/ClosingCTA";
-import { Eyebrow } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/Reveal";
 import { site } from "@/content/site";
 
@@ -16,7 +15,6 @@ export default function AboutPage() {
   return (
     <>
       <PageHeader
-        eyebrow="About"
         lead="Bridging ideas"
         follow="with design."
         intro={`Founded in ${site.founded} as ${site.formerName}, Echobeam is an independent brand studio in Lagos. We’re strategists, designers, developers and makers in one team.`}
@@ -26,7 +24,6 @@ export default function AboutPage() {
       <section className="relative z-10 pb-24 md:pb-36">
         <div className="container-x grid gap-4 md:grid-cols-4">
           <Reveal className="flex min-h-[22rem] flex-col justify-between rounded-3xl bg-ink p-8 text-chalk md:col-span-2 md:p-12">
-            <p className="eyebrow text-accent">Our approach</p>
             <div>
               <p className="t-h3">Strategy, design, digital and production under one roof.</p>
               <p className="mt-4 text-mist">One-off job, monthly retainer or a full brand launch: we’ve got you covered.</p>
@@ -47,7 +44,6 @@ export default function AboutPage() {
       {/* Story */}
       <section className="relative z-10 border-t border-line py-24 md:py-32">
         <div className="container-x grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4"><Reveal><Eyebrow>Our story</Eyebrow></Reveal></div>
           <div className="space-y-6 lg:col-span-7">
             <Reveal><p className="t-lead">We started as {site.formerName}, a small design and print studio in Lagos.</p></Reveal>
             <Reveal index={1}>

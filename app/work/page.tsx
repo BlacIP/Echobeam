@@ -17,7 +17,7 @@ export default async function WorkPage() {
 
   return (
     <>
-      <PageHeader eyebrow="Work" lead="Selected" follow="projects." intro="A look at what we’ve designed, produced and delivered for clients across Nigeria." />
+      <PageHeader lead="Selected" follow="projects." intro="A look at what we’ve designed, produced and delivered for clients across Nigeria." />
       <section className="relative z-10 pb-24 md:pb-36">
         <div className="container-x">
           <WorkGrid items={items} filters={filters} />

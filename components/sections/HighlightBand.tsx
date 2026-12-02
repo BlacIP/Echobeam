@@ -21,7 +21,7 @@ export function HighlightBand() {
                 <Image src={s.image.src} alt={s.image.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
                 <div aria-hidden className="scrim absolute inset-0" />
                 <div className="relative flex items-start justify-between">
-                  <p className="eyebrow text-accent">{s.title}</p>
+                  <p className="text-sm text-accent">{s.title}</p>
                   <ArrowIcon className="size-7 text-chalk transition-transform group-hover:translate-x-1.5" />
                 </div>
                 <div className="relative">
@@ -31,7 +31,7 @@ export function HighlightBand() {
                   <ul className="mt-8 grid grid-cols-2 gap-3">
                     {c.steps.map((step, n) => (
                       <li key={step} className="rounded-2xl border border-chalk/15 bg-ink/55 p-4 backdrop-blur-md">
-                        <p className="eyebrow text-accent">0{n + 1}</p>
+                        <p className="text-sm text-accent">0{n + 1}</p>
                         <p className="mt-1 font-display text-lg font-semibold leading-tight">{step}</p>
                       </li>
                     ))}

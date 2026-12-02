@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowIcon, Eyebrow, TwoTone } from "@/components/ui/primitives";
+import { ArrowIcon, TwoTone } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/Reveal";
 import { WorkCard } from "@/components/sections/WorkCard";
 import type { WorkMeta } from "@/lib/work";
@@ -12,7 +12,6 @@ export function FeaturedWork({ items, title = { lead: "Work that", follow: "work
       <div className="container-x">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="space-y-6">
-            <Reveal><Eyebrow>Selected work</Eyebrow></Reveal>
             <Reveal index={1}><TwoTone lead={title.lead} follow={title.follow} /></Reveal>
           </div>
           <Reveal index={2}>

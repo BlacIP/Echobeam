@@ -3,15 +3,6 @@ import type { ComponentProps, ReactNode } from "react";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
-export function Eyebrow({ children, tone = "light", className }: { children: ReactNode; tone?: "light" | "dark"; className?: string }) {
-  return (
-    <p className={cx("eyebrow flex items-center gap-2", tone === "dark" ? "text-accent" : "text-muted", className)}>
-      <span aria-hidden className={cx("inline-block size-1.5", tone === "dark" ? "bg-accent" : "bg-ink")} />
-      {children}
-    </p>
-  );
-}
-
 /** Signature two-tone headline: statement + quieter follow-on (grey on light, yellow on dark). */
 export function TwoTone({
   lead,
