@@ -2,6 +2,8 @@
 
 Captured from the approved 2026 Company Profile deck (December 2026). This is the reference for the coming studio design standards across social, web, decks and every other digital surface.
 
+Website update, 3 December 2026: omit the deck’s eyebrow labels and their square markers. Keep functional labels and captions in ordinary sentence case.
+
 ## 1. Personality
 
 Modern editorial. Confident, calm and premium. Big type, lots of air, real photography, and one accent colour used with restraint.

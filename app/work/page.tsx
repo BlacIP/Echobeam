@@ -1,27 +1,32 @@
+import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { ClosingCTA } from "@/components/sections/ClosingCTA";
 import { WorkGrid } from "@/app/work/WorkGrid";
-import { services } from "@/content/services";
 import { getAllWork } from "@/lib/work";
 
-export const metadata: Metadata = {
-  title: "Work",
-  description: "Selected brand, digital, campaign, event, merch and gifting projects by Echobeam.",
-};
+const intro = "From printed keepsakes to live events.";
+
+export const metadata: Metadata = pageMetadata({
+  path: "/work",
+  title: "Our projects",
+  image: { src: "/images/work/credo-developer/room.webp", alt: "The room set up for Credo’s developer meetup in Lagos" },
+  description: `${intro} Explore Echobeam’s projects for eTranzact, the Onitiri family and Credo.`,
+});
 
 export default async function WorkPage() {
   const items = await getAllWork();
-  const used = new Set(items.flatMap((w) => w.services));
-  const filters = services.filter((s) => used.has(s.slug)).map((s) => ({ slug: s.slug, title: s.title }));
+  const spotlight = items.findIndex(work => work.slug === "credo-developer");
+  if (spotlight >= 0) {
+    const [credo] = items.splice(spotlight, 1);
+    items.splice(2, 0, credo);
+  }
 
   return (
     <>
-      <PageHeader lead="Selected" follow="projects." intro="A look at what we’ve designed, produced and delivered for clients across Nigeria." />
+      <PageHeader lead="Our" follow="projects." intro={intro} compactBelow />
       <section className="relative z-10 pb-24 md:pb-36">
-        <div className="container-x">
-          <WorkGrid items={items} filters={filters} />
-        </div>
+        <WorkGrid items={items} />
       </section>
       <ClosingCTA />
     </>

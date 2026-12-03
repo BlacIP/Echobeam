@@ -9,8 +9,9 @@ export function WorkCard({ work, large = false }: { work: WorkMeta; large?: bool
     <Link href={`/work/${work.slug}`} className="group block">
       <div className={cx("relative overflow-hidden rounded-3xl bg-paper", large ? "aspect-[4/3] md:aspect-[4/5]" : "aspect-[4/3]")}>
         <Image
-          src={work.cover}
-          alt={work.coverAlt}
+          data-project={work.slug}
+          src={work.thumbnail?.src ?? work.cover}
+          alt={work.thumbnail?.alt ?? work.coverAlt}
           fill
           sizes={large ? "(min-width: 768px) 60vw, 100vw" : "(min-width: 768px) 40vw, 100vw"}
           className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-[1.03]"

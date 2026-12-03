@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { ServiceRows } from "@/components/sections/ServiceRows";
@@ -5,10 +6,11 @@ import { PackageCards } from "@/components/sections/PackageCards";
 import { ClosingCTA } from "@/components/sections/ClosingCTA";
 import { packages } from "@/content/packages";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/services",
   title: "Services",
   description: "Brand strategy and identity, websites, campaigns, events, merch and corporate gifting — one studio in Lagos.",
-};
+});
 
 export default function ServicesPage() {
   return (

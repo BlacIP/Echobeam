@@ -19,8 +19,9 @@ export const site = {
   nav: [
     { label: "Services", href: "/services" },
     { label: "Work", href: "/work" },
+    { label: "Notes", href: "/notes" },
     { label: "Packages", href: "/packages" },
-    { label: "About", href: "/about" },
+    { label: "Studio", href: "/studio" },
   ],
   sectors: [
     "Fintech & Payments",

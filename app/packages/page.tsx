@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { PackageCards } from "@/components/sections/PackageCards";
@@ -6,10 +7,11 @@ import { TwoTone } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/Reveal";
 import { packages } from "@/content/packages";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/packages",
   title: "Packages",
   description: "Brand Starter, Brand Launch, Brand Partner and Gifting Partner — clear ways to work with Echobeam, or any service as a one-off project.",
-};
+});
 
 const faqs = [
   { q: "Can I just do one thing?", a: "Yes. Every service is available as a one-off project, quoted per job." },
