@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/metadata";
 import { IncludedSection, includedList, includedRow } from "@/components/sections/IncludedSection";
 import { GiftingDetails } from "./GiftingDetails";
 import type { Metadata } from "next";
@@ -25,11 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const s = getService(slug);
   if (!s) return {};
-  return {
-    title: s.title,
-    description: s.intro,
-    openGraph: { images: [{ url: s.image.src, alt: s.image.alt }] },
-  };
+  return pageMetadata({ path: `/services/${s.slug}`, title: s.title, description: s.intro, image: s.image });
 }
 
 export default async function ServicePage({ params }: Props) {

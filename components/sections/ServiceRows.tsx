@@ -7,9 +7,11 @@ import { childrenOf, pillars, type Service } from "@/content/services";
 export function ServiceRows({
   lead = "Four disciplines.",
   follow = "One team.",
+  showPackagesLink = false,
 }: {
   lead?: string;
   follow?: string;
+  showPackagesLink?: boolean;
 }) {
   return (
     <section className="relative z-10 bg-ink py-24 text-chalk md:py-32">
@@ -34,6 +36,11 @@ export function ServiceRows({
             </Reveal>
           ))}
         </ul>
+        {showPackagesLink && (
+          <Link href="/packages" className="mt-8 inline-flex items-center gap-2 font-medium hover:text-accent">
+            Explore packages <ArrowIcon className="size-5" />
+          </Link>
+        )}
       </div>
     </section>
   );

@@ -34,8 +34,8 @@ Next.js ships version-matched docs in `node_modules/next/dist/docs/`. Read those
 | Services: pillars and focus pages | `content/services.ts` |
 | Branded Merchandise & Print landing page content | `content/merch.ts` |
 | Packages | `content/packages.ts` |
-| Case studies | `content/work/*.mdx` |
-| Shared UI (Eyebrow, TwoTone, Button, Pill, ArrowIcon, SelectionFrame, cx) | `components/ui/primitives.tsx` |
+| Case studies (live) | `content/work/*.mdx`; unpublished drafts in `content/work-drafts/` |
+| Shared UI (TwoTone, Button, Pill, ArrowIcon, SelectionFrame, cx) | `components/ui/primitives.tsx` |
 | Scroll reveal and photo settle | `components/ui/Reveal.tsx` |
 | Nav and Services mega menu | `components/layout/Nav.tsx`, `components/layout/MegaMenu.tsx` |
 | Custom dropdown (never a native `<select>`) | `components/ui/Select.tsx` |
@@ -59,7 +59,7 @@ The full spec is in `brand/echobeam-design-language.md`. In short:
   - Muted `#5B616B`, Soft `#8A9099`, Mist `#A9AFB8`.
   - **Accent yellow `#F6EFA6`** marks the one thing that matters. Never use it as decoration or behind long text.
   - Never use pure black or pure white.
-- **Type:** Inter Tight for display, Inter for body, Geist Mono for the uppercase eyebrows that follow a small square dot.
+- **Type:** Inter Tight for display and Inter for body. Website sections open without eyebrow labels or square-dot overlines.
 - **Two-tone headline (`TwoTone`):** a statement plus a quieter follow-on. The follow-on is grey on light backgrounds and yellow on dark.
 - **Patterns:**
   - full-bleed photo with a scrim

@@ -145,13 +145,6 @@ html {
     font-size: clamp(1rem, 1.1vw, 1.1875rem);
     line-height: 1.6;
   }
-  .eyebrow {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    line-height: 1.4;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
 
   /* Highlighter accent — one phrase per section, on light backgrounds */
   .mark {
@@ -168,4 +161,14 @@ html {
 
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee { animation: none; }
+}
+
+/* A light black tint ties the Credo event photographs together. */
+div:has(> img[data-project="credo-developer"])::after,
+[data-project="credo-developer"] div:has(> img)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 121, 0.296);
+  pointer-events: none;
 }

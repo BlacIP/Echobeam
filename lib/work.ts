@@ -21,7 +21,9 @@ const frontmatter = z.object({
   year: z.number().int(),
   cover: z.string().startsWith("/"),
   coverAlt: z.string(),
+  thumbnail: z.object({ src: z.string().startsWith("/"), alt: z.string() }).optional(),
   featured: z.boolean().default(false),
+  layout: z.enum(["article", "editorial"]).default("article"),
   order: z.number().default(100),
 });
 

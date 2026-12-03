@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/metadata";
 import { IncludedSection } from "@/components/sections/IncludedSection";
 import { MerchRange } from "./MerchRange";
 import type { Metadata } from "next";
@@ -17,11 +18,12 @@ const service = getService("merch")!;
 const gifting = getService("gifting")!;
 const quote = "/contact?service=merch";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/services/merch",
   title: service.title,
   description: service.intro,
-  openGraph: { images: [{ url: range[0].image.src, alt: range[0].image.alt }] },
-};
+  image: range[0].image,
+});
 
 export default async function MerchPage() {
   const pkg = getPackage(service.packageSlug);

@@ -1,8 +1,12 @@
+import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { site } from "@/content/site";
 
-export const metadata: Metadata = { title: "Privacy", robots: { index: false } };
+export const metadata: Metadata = {
+  ...pageMetadata({ path: "/privacy", title: "Privacy", description: "How Echobeam uses and stores the information you share in a project brief." }),
+  robots: { index: false },
+};
 
 // Draft — have this reviewed before launch (NDPA 2023 applies to personal data in Nigeria).
 export default function PrivacyPage() {

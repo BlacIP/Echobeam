@@ -10,9 +10,93 @@ For each entry, record:
 
 The current state and the rules live in [../AGENTS.md](../AGENTS.md). This file is the history.
 
+## 2026-12-03 — eTranzact and Onitiri case studies hidden
+
+The owner chose to keep only Credo live for now. The eTranzact and Onitiri drafts moved to `content/work-drafts/`, which the site doesn't read. To publish one, move it back into `content/work/`.
+
+## 2026-12-03 — Whole-site design audit
+
+Reviewed all current sitemap pages, Privacy and the 404 against the design-language file. Recorded route-level findings, priorities and browser checks in [the design audit](design-audit-2026-12-03.md).
+
+## 2026-12-03 — Work gallery spacing
+
+Removed the Work grid’s top margin and reduced bottom padding on the Work header to bring the first photographs closer to the introduction.
+
+## 2026-12-03 — Site metadata
+
+Added a shared metadata helper and applied it to public pages, service pages, projects and Notes. The Work introduction feeds its search and social description. Checked rendered titles, descriptions, canonical URLs and social image assets for all sitemap entries plus Privacy and a preselected Contact URL. Privacy retains its noindex setting.
+
+## 2026-12-03 — Work index showcase
+
+Updated the Work introduction to “From printed keepsakes to live events.” and removed service filtering. Retained the framed two-tone heading and project gallery styling.
+
+Adapted the paired photographs and wide spotlight from FourthCanvas’s homepage for `/work`. Service filters still operate on the gallery. Client names and short briefs sit on the photographs, with Credo’s backdrop in the wide row.
+
+## 2026-12-03 — Homepage project showcase
+
+Restored the original moving client strip below the projects. Homepage and Studio now share the ClientMarquee component.
+
+The latest layout follows Koto’s scrolling project presentation. Desktop pairs a sticky caption with the current photograph. Smaller screens keep captions beside their corresponding entries in reading order. Verified all three projects at 390px and 1440px.
+
+Updated FeaturedWork with a landscape Credo lead and two secondary projects. Simplified homepage captions and linked to the full project index. The eTranzact and Onitiri photographs are still placeholders.
+
+Extended the photographs to the viewport edges, with inset captions and a narrow gutter between the two supporting desktop images.
+
+## 2026-12-03 — Five-section homepage
+
+Updated the homepage and its FeaturedWork, ServiceRows and Intro components. Credo leads the project grid with client names below. Services links to Packages, and a shorter Lagos studio introduction links to Studio. Removed the standalone specialities, package comparison and sectors sections from the homepage.
+
+## 2026-12-03 — Homepage design review
+
+Reviewed the local homepage at 1440px and 390px. Recommended moving projects earlier, leading with Credo and shortening the introduction and packages on the homepage.
+
+## 2026-12-03 — Studio opening
+
+Reworked the opening in `app/studio/page.tsx` around the Edge Media origin and how client briefs grew. Paired the story with a captioned photograph of the Credo meetup boxes. The statement tile now fits its content on phones and shares the photo’s height on desktop.
+
+## 2026-12-03 — Studio route and design review
+
+Moved the existing page to `app/studio/page.tsx` and added a permanent redirect from `/about` in `next.config.ts`. Verified both routes and refreshed generated route types. Reviewed Studio at 1440px and 390px against the design language. Reported the mobile statement tile height, generic stock image and low prominence of the studio story for design follow-up.
+
+## 2026-12-03 — Work page title
+
+Updated the heading and browser title in `app/work/page.tsx` to “Our projects” at the owner’s request.
+
+## 2026-12-03 — Credo photo tint
+
+Replaced the brightness filter with a translucent black overlay on the photo frames at the owner’s request. The two Notes templates now wrap their images to clip the overlay to the rounded corners.
+
+Applied a 10% darkening treatment to the Credo Work and Notes photography, including preview cards, using a project-scoped rule in `app/globals.css`.
+
+## 2026-12-03 — Credo programme interview
+
+Rewrote the Credo Note in `content/notes.ts` using the owner’s account of the adoption brief, incentive design, meetup and ongoing developer reporting. The referral portal is in user testing. Credo’s public announcement confirms revenue sharing. The exact developer rate still needs a source.
+
+## 2026-12-03 — Work and Notes
+
+Split Credo into a photo-led showcase at its existing Work address and a companion Note on developer incentives, attribution and community. Added Notes to navigation and the sitemap, with links in both directions. Wide venue and group photos sit alongside paired detail shots on the showcase.
+
+## 2026-12-03 — Credo editorial case study
+
+Reviewed FourthCanvas’s Ceviant, Belonwus’s Bamboo TVC and Koto’s Fluz project pages. Gave Credo an opt-in wide editorial layout: four short chapters paired with event photography, including two additional pictures from the supplied album. The original speaker hero and separate backdrop thumbnail remain. Other case studies retain their article layout.
+
+## 2026-12-03 — Credo project thumbnail
+
+Selected the empty-room photograph for the project cards so the Credo logo is visible. The case study keeps the speaker photograph as its header.
+
 ## 2026-12-03 — Pushed, merged to main, spare images archived
 
 Committed all outstanding work (`e2d98e7`) and merged it to `main` through PR #2. Unused images were left out of `public/` and moved into `assets/unused/`, at the owner's choice to keep them as spares that aren't deployed. That folder holds the hero runner-up, the first merch photo batch and four unused merch-selection photos, and has its own README.
+
+## 2026-12-03 — Credo Developer Program launch case study
+
+Replaced the 2025 draft and stock photographs with the November 2026 Lagos meetup story. Echobeam’s role in strategy, event delivery, print, merchandise and ongoing integration and Slack support comes from the owner's account. Credo’s LinkedIn posts document the meetup and programme proposition. Referral tracking is described as a proposal. The Instagram profile required login.
+
+Five photographs from the [owner’s event folder](https://drive.google.com/drive/folders/1OBFSnlsMQagNtc9YpAt17AsgeCWBgyRS) are stored under `public/images/work/credo-developer/`: 3K3A2955 (cover), 3K3A2735 (room), 3K3A3050 and 3K3A3053 (boxes), and 3K3A3065 (group).
+
+## 2026-12-03 — Removed website eyebrows
+
+Removed decorative section overlines and their square markers throughout the website. Kept functional labels, captions and navigation in sentence case. Updated the website design guidance.
 
 ## 2026-12-03 — Corporate Gifting design review
 

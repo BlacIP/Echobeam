@@ -1,9 +1,9 @@
 import Image from "next/image";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 
-function Gallery({ images }: { images: { src: string; alt: string }[] }) {
+function Gallery({ images, featureFirst = false }: { images: { src: string; alt: string }[]; featureFirst?: boolean }) {
   return (
-    <div className="my-12 grid gap-4 sm:grid-cols-2">
+    <div className={`my-12 grid gap-4 ${featureFirst ? "sm:grid-cols-[3fr_2fr]" : "sm:grid-cols-2"}`}>
       {images.map((img) => (
         <div key={img.src} className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-paper">
           <Image src={img.src} alt={img.alt} fill sizes="(min-width: 640px) 40vw, 100vw" className="object-cover" />
@@ -34,6 +34,12 @@ function Quote({ author, children }: { author: string; children: ReactNode }) {
 }
 
 export const mdxComponents = {
+  ProjectChapter: ({ title, children }: { title: string; children: ReactNode }) => (
+    <section className="grid gap-5 border-t border-line pt-7 md:grid-cols-12 md:gap-10 md:pt-10">
+      <h2 className="t-h2 max-w-[16ch] md:col-span-5">{title}</h2>
+      <div className="max-w-[62ch] self-end md:col-span-6 md:col-start-7 [&>p:last-child]:mb-0">{children}</div>
+    </section>
+  ),
   h2: (p: ComponentPropsWithoutRef<"h2">) => <h2 className="t-h3 mb-5 mt-14 first:mt-0" {...p} />,
   h3: (p: ComponentPropsWithoutRef<"h3">) => <h3 className="t-lead mb-3 mt-10" {...p} />,
   p: (p: ComponentPropsWithoutRef<"p">) => <p className="t-body mb-5 text-muted" {...p} />,

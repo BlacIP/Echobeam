@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { ContactForm } from "@/app/contact/ContactForm";
@@ -6,10 +7,11 @@ import { services } from "@/content/services";
 import { getPackage } from "@/content/packages";
 import { site } from "@/content/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/contact",
   title: "Contact",
   description: "Tell us about your project. Echobeam — brand studio, 103 Bajulaye Road, Shomolu, Lagos.",
-};
+});
 
 type Props = { searchParams: Promise<{ service?: string; package?: string }> };
 

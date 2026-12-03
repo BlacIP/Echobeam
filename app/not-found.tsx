@@ -1,5 +1,7 @@
 import { Button, SelectionFrame } from "@/components/ui/primitives";
 
+export const metadata = { title: "Page not found", description: "This page could not be found on the Echobeam website.", robots: { index: false } };
+
 export default function NotFound() {
   return (
     <section className="relative z-10 flex min-h-[80svh] items-center pt-24">
