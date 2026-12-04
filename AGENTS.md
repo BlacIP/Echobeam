@@ -19,7 +19,7 @@ Echobeam (Echobeam Digital) is a brand and design studio in Shomolu, Lagos. It s
 The stack is Next.js 16.4 (App Router, Turbopack), React 19, TypeScript, Tailwind v4 (tokens in `app/globals.css` under `@theme`), `motion/react`, MDX case studies and `next/image`.
 
 ```bash
-npm run dev        # http://localhost:3000 (hot reload; the owner often has this running already)
+npm run dev        # http://localhost:3030 (hot reload; the owner often has this running already)
 npm run typecheck  # run before handing back
 npm run build
 ```
@@ -121,7 +121,7 @@ The full spec is in `brand/echobeam-design-language.md`. In short:
 
 - A `backdrop-filter` on `<header>` traps `position: fixed` children such as the mobile menu and the scrim. That's why the blur sits on a separate absolutely positioned layer inside the header.
 - Hovering the Services trigger and then clicking it must not close the panel. A `pointerType` ref handles this.
-- For screenshots, use headless Chrome against localhost:3000. Don't start a second `next dev`; Next refuses while one is running.
+- For screenshots, use headless Chrome against localhost:3030. Don't start a second `next dev`; Next refuses while one is running.
 
 ## 9. Rules for agents
 

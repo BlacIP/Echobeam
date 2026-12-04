@@ -55,9 +55,7 @@ export async function submitBrief(_prev: BriefState, formData: FormData): Promis
   const sheetReady = Boolean(process.env.SHEET_WEBHOOK_URL && process.env.SHEET_WEBHOOK_TOKEN);
 
   if (!emailReady && !sheetReady) {
-    // Development fallback: nothing configured yet (see docs/contact-form-setup.md).
-    console.info("[contact] New brief (email and sheet not configured, only logged):\n" + text);
-    return { status: "success" };
+    return { status: "error", message: "The brief form is unavailable. Please email or call the studio." };
   }
 
   // Deliver to Zoho inbox and Google Sheet in parallel. The brief counts as received if either succeeds.

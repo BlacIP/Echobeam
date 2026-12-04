@@ -25,9 +25,9 @@ export default function PackagesPage() {
       <PageHeader
         lead="Clear scope."
         follow="No guesswork."
-        intro="Four ways to work with us, from a fast brand start to a monthly partnership. Prices are quoted to your scope."
+        intro="Choose a one-off brand project or monthly support for design and gifting. We quote each package around your brief."
       />
-      <PackageCards items={packages} showHeader={false} />
+      <PackageCards items={packages} />
       <section className="relative z-10 py-24 md:py-32">
         <div className="container-x grid gap-12 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-4">

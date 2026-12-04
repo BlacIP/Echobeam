@@ -3,7 +3,7 @@ export const notes = [
     slug: "credo-developer-programme",
     title: "Why would a developer recommend Credo?",
     summary: "How a conversation about reaching business owners led to a revenue share for developers, a meetup in Lagos and a spreadsheet we send every week.",
-    image: "/images/work/credo-developer/developer-question.webp",
+    image: "/images/work/credo-developer/room.webp",
     alt: "A developer speaking during the Credo meetup in Lagos",
     caption: "A question from the room at Credo’s first developer meetup, November 2026.",
     opening: "By the time we sat down with Credo, schools and government bodies were already using it to collect payments. The business owner choosing how to get paid on a website was harder to reach. In those early conversations, we started thinking about the person that owner might call for advice. Often, it was the developer who had built the site.",

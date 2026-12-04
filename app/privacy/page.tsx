@@ -15,9 +15,14 @@ export default function PrivacyPage() {
       <PageHeader lead="Your information," follow="handled with care." />
       <section className="relative z-10 pb-24 md:pb-36">
         <div className="container-x max-w-3xl space-y-6 text-muted t-body">
-          <p>When you send us a brief through this website, we collect the details you enter — your name, email, phone number, company and project information — so we can reply to you and prepare a proposal.</p>
+          <h2 className="t-h3 text-ink">When you send a brief</h2>
+          <p>Echobeam uses your name, email and project description to answer your enquiry and prepare a proposal at your request. You can also share your company, phone number, budget, timing and the services you need.</p>
+          <h2 className="t-h3 text-ink">Who handles it</h2>
+          <p>Our contact form uses Zoho Mail to deliver enquiries to the studio and Google Sheets to keep a record for follow-up. Our team reviews the brief and replies to you.</p>
           <p>We don’t sell your information or use it for unrelated marketing. We keep briefs only as long as needed to respond and manage any resulting project.</p>
-          <p>To ask what we hold about you, or to have it deleted, email <a className="text-ink underline decoration-accent decoration-2 underline-offset-4" href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.</p>
+          <h2 className="t-h3 text-ink">Your choices</h2>
+          <p>You can ask to see, correct or delete your information. Contact Echobeam at <a href={`mailto:${site.contact.email}`} className="text-ink underline underline-offset-4">{site.contact.email}</a> or write to {site.contact.address.join(", ")}.</p>
+          <p>You can also raise a complaint with the <a href="https://ndpc.gov.ng/" className="text-ink underline underline-offset-4">Nigeria Data Protection Commission</a>.</p>
         </div>
       </section>
     </>

@@ -4,6 +4,7 @@ export type RangeItem = {
   title: string;
   /** What sits in this category, shown under the title */
   examples: string;
+  link?: { href: string; label: string };
   image: { src: string; alt: string };
 };
 
@@ -27,12 +28,12 @@ export const range: RangeItem[] = [
   },
   {
     title: "Brochures & flyers",
-    examples: "Company brochures, promotional flyers and folded leaflets",
+    examples: "Company profiles, brochures, promotional flyers and folded leaflets",
     image: { src: "/images/merch-selection/stationery.webp", alt: "Printed presentation folder with a colourful geometric border" },
   },
   {
     title: "Event stationery",
-    examples: "Name badges, lanyards, wristbands, passes",
+    examples: "Invitations, event programmes, certificates, name badges, lanyards, wristbands and passes",
     image: { src: "/images/merch-selection/milaq-badges.webp", alt: "Green and lime Milaq ID badges clipped to a dark green lanyard" },
   },
   {
@@ -52,28 +53,15 @@ export const range: RangeItem[] = [
   },
   {
     title: "Signage & roll-ups",
-    examples: "Roll-ups, backdrops, banners, table cloths",
+    examples: "Roll-ups, posters, backdrops, banners and tablecloths",
     image: { src: "/images/merch-selection/signage.webp", alt: "Coordinated blue exhibition stand with printed panels and counter" },
   },
   {
     title: "Corporate gift kits",
-    examples: "Welcome kits, boxes, sleeves, inserts",
+    examples: "Welcome kits, boxes, sleeves, inserts, stickers and labels",
+    link: { href: "/services/gifting", label: "Explore Corporate Gifting for scheduled deliveries" },
     image: { src: "/images/merch-selection/packaging.webp", alt: "Rows of presentation boxes wrapped in navy printed sleeves" },
   },
-];
-
-/** Print work that sits alongside the merch range */
-export const printList = [
-  "Business cards",
-  "Letterheads & envelopes",
-  "Brochures & flyers",
-  "Company profiles",
-  "Event programmes",
-  "Invitations",
-  "Certificates",
-  "Calendars & diaries",
-  "Stickers & labels",
-  "Posters",
 ];
 
 export type UseCase = { title: string; text: string; kit: string[] };

@@ -3,6 +3,7 @@ export type Package = {
   slug: string;
   name: string;
   tag: string;
+  engagement: "project" | "monthly";
   for: string;
   includes: string[];
   featured?: boolean;
@@ -13,6 +14,7 @@ export const packages: Package[] = [
     slug: "brand-starter",
     name: "Brand Starter",
     tag: "3–4 weeks",
+    engagement: "project",
     for: "New businesses and small teams",
     includes: ["Logo, colours & type", "Mini brand guidelines", "Stationery set", "Social media templates"],
   },
@@ -20,6 +22,7 @@ export const packages: Package[] = [
     slug: "brand-launch",
     name: "Brand Launch",
     tag: "Most popular · 8–12 weeks",
+    engagement: "project",
     for: "Growing companies and rebrands",
     includes: [
       "Discovery & positioning",
@@ -34,6 +37,7 @@ export const packages: Package[] = [
     slug: "brand-partner",
     name: "Brand Partner",
     tag: "Monthly",
+    engagement: "monthly",
     for: "Teams that need ongoing support",
     includes: ["Ongoing design support", "Social media management", "Motion content", "Print & gifting on demand"],
   },
@@ -41,6 +45,7 @@ export const packages: Package[] = [
     slug: "gifting-partner",
     name: "Gifting Partner",
     tag: "Monthly",
+    engagement: "monthly",
     for: "HR and marketing teams that gift often",
     includes: [
       "Stock stored with us",

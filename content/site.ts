@@ -4,13 +4,13 @@ export const site = {
   url: "https://echobeamdigital.com",
   tagline: "We build brands and bring them to life.",
   description:
-    "Echobeam is an independent brand studio in Lagos, Nigeria. Brand strategy and identity, websites, campaigns, events, branded merch and corporate gifting — designed, produced and delivered by one team.",
+    "Echobeam is an independent brand studio in Lagos, Nigeria. Brand strategy and identity, websites, digital products, campaigns, events, branded merch and corporate gifting — designed, produced and delivered by one team.",
   founded: 2018,
   formerName: "Edge Media",
   contact: {
-    phone: "+234 708 526 5374",
-    phoneHref: "tel:+2347085265374",
-    whatsappHref: "https://wa.me/2347085265374",
+    phone: "+234 8140734966",
+    phoneHref: "tel:+2348140734966",
+    whatsappHref: "https://wa.me/2348140734966",
     email: "info@echobeamdigital.com",
     instagram: "@echobeamprint",
     instagramHref: "https://instagram.com/echobeamprint",

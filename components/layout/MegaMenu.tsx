@@ -5,6 +5,7 @@ import Link from "next/link";
 import { forwardRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowIcon, cx } from "@/components/ui/primitives";
+import { merchMosaic } from "@/content/merch";
 import { childrenOf, getService, pillars, services, type ServiceSlug } from "@/content/services";
 
 const ease = [0.2, 0.7, 0.2, 1] as const;
@@ -102,19 +103,27 @@ export const MegaMenu = forwardRef<HTMLDivElement, { id: string; onPointerEnter:
             className="group relative flex min-h-[15rem] flex-col justify-end overflow-hidden rounded-3xl bg-ink p-6 text-chalk lg:col-span-4"
           >
             {/* All images stay mounted so swapping is instant; only opacity changes */}
-            {[defaultPreview, ...services.map((s) => previewFor(s.slug))].map((p) => (
-              <Image
-                key={p.key}
-                src={p.image.src}
-                alt=""
-                fill
-                sizes="(min-width: 1024px) 30vw, 50vw"
-                className={cx(
-                  "object-cover transition-[opacity,transform] duration-500 group-hover:scale-[1.03]",
-                  p.key === preview.key ? "opacity-100" : "opacity-0",
-                )}
-              />
-            ))}
+            {[defaultPreview, ...services.map((s) => previewFor(s.slug))].map((p) => {
+              const mosaic = p.key === "merch";
+              const images = mosaic ? merchMosaic.map((tile) => tile.image) : [p.image];
+              return (
+                <span
+                  key={p.key}
+                  aria-hidden
+                  className={cx(
+                    "absolute inset-0 grid transition-[opacity,transform] duration-500 group-hover:scale-[1.03]",
+                    mosaic && "grid-cols-2 grid-rows-2 gap-px",
+                    p.key === preview.key ? "opacity-100" : "opacity-0",
+                  )}
+                >
+                  {images.map((image) => (
+                    <span key={image.src} className="relative">
+                      <Image src={image.src} alt="" fill sizes={mosaic ? "(min-width: 1024px) 15vw, 50vw" : "(min-width: 1024px) 30vw, 100vw"} className="object-cover" />
+                    </span>
+                  ))}
+                </span>
+              );
+            })}
             <span aria-hidden className="scrim absolute inset-0" />
             <AnimatePresence mode="wait" initial={false}>
               <motion.span
