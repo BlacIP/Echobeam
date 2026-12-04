@@ -2,17 +2,20 @@ import { pageMetadata } from "@/lib/metadata";
 import Image from "next/image";
 import Link from "next/link";
 import { notes } from "@/content/notes";
+import { PageHeader } from "@/components/sections/PageHeader";
+
+const intro = "Case studies, process and observations from the studio.";
 
 export const metadata = pageMetadata({
-  path: "/notes", title: "Notes", description: "Case studies, process and observations from the studio.",
+  path: "/notes", title: "Our notes", description: intro,
   image: notes[0] && { src: notes[0].image, alt: notes[0].alt },
 });
 
 export default function NotesPage() {
-  return <section className="container-x relative pb-24 pt-36">
-    <h1 className="t-display">Notes.</h1>
-    <p className="t-lead mt-6 max-w-xl text-muted">Case studies, process and observations from the studio.</p>
-    <ul className="mt-16 border-b border-line">
+  return <>
+    <PageHeader lead="Our" follow="notes." intro={intro} compactBelow />
+    <div className="container-x relative pb-24">
+    <ul className="border-b border-line">
       {notes.map(n => <li key={n.slug} className="border-t border-line py-8">
         <Link href={`/notes/${n.slug}`} className="group grid items-center gap-8 md:grid-cols-2">
           <div className="relative self-center overflow-hidden rounded-3xl">
@@ -22,5 +25,6 @@ export default function NotesPage() {
         </Link>
       </li>)}
     </ul>
-  </section>;
+    </div>
+  </>;
 }

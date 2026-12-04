@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/Reveal";
 import { site } from "@/content/site";
 
-export function ClosingCTA() {
+export function ClosingCTA({ href = "/contact", label = "Start a project" }: { href?: string; label?: string }) {
   return (
     <section className="relative z-10 overflow-hidden bg-ink text-chalk">
       <Image
@@ -36,7 +36,7 @@ export function ClosingCTA() {
             <p className="mt-3 t-body">{site.contact.address.slice(0, 2).join(", ")}</p>
           </div>
           <div className="flex items-end md:justify-end">
-            <Button href="/contact" variant="light">Start a project</Button>
+            <Button href={href} variant="light">{label}</Button>
           </div>
         </Reveal>
       </div>

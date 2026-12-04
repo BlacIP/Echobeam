@@ -12,7 +12,7 @@ The Echobeam studio website: Next.js (App Router) + Tailwind + MDX. Hosted on Ec
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
+npm run dev        # http://localhost:3030
 ```
 
 Other commands:

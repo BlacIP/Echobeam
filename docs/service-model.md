@@ -24,6 +24,8 @@ Related: [site-architecture.md](site-architecture.md) · [brand/echobeam-design-
 ## 2. Digital
 *Your brand, working online.*
 - Website design & build: company sites, landing pages, CMS setup
+- E-commerce website design and development
+- Digital product design and development
 - UI design for web and apps
 - Pitch decks & presentations
 - Annual reports & company profiles

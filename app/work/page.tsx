@@ -7,12 +7,15 @@ import { getAllWork } from "@/lib/work";
 
 const intro = "From printed keepsakes to live events.";
 
-export const metadata: Metadata = pageMetadata({
-  path: "/work",
-  title: "Our projects",
-  image: { src: "/images/work/credo-developer/room.webp", alt: "The room set up for Credo’s developer meetup in Lagos" },
-  description: `${intro} Explore Echobeam’s projects for eTranzact, the Onitiri family and Credo.`,
-});
+export async function generateMetadata(): Promise<Metadata> {
+  const [project] = await getAllWork();
+  return pageMetadata({
+    path: "/work",
+    title: "Our projects",
+    description: project?.summary ?? "Explore project work from Echobeam, an independent brand studio in Lagos.",
+    image: project?.thumbnail ?? (project ? { src: project.cover, alt: project.coverAlt } : undefined),
+  });
+}
 
 export default async function WorkPage() {
   const items = await getAllWork();

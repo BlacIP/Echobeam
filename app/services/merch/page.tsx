@@ -3,19 +3,17 @@ import { IncludedSection } from "@/components/sections/IncludedSection";
 import { MerchRange } from "./MerchRange";
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowIcon, Button, TwoTone } from "@/components/ui/primitives";
+import { Button, TwoTone } from "@/components/ui/primitives";
 import { Reveal, Settle } from "@/components/ui/Reveal";
 import { WorkCard } from "@/components/sections/WorkCard";
 import { ClosingCTA } from "@/components/sections/ClosingCTA";
 import { getService } from "@/content/services";
-import { getPackage } from "@/content/packages";
-import { merchMosaic, printList, range, useCases } from "@/content/merch";
+import { ServicePackage } from "@/components/sections/ServicePackage";
+import { merchMosaic, range, useCases } from "@/content/merch";
 import { site } from "@/content/site";
 import { getAllWork } from "@/lib/work";
 
 const service = getService("merch")!;
-const gifting = getService("gifting")!;
 const quote = "/contact?service=merch";
 
 export const metadata: Metadata = pageMetadata({
@@ -26,11 +24,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default async function MerchPage() {
-  const pkg = getPackage(service.packageSlug);
-  const related = (await getAllWork()).filter((w) => w.services.includes("merch")).slice(0, 2);
-  const categories = ["Stationery", "Apparel", "Drinkware", "Bags", "Notebooks & pens", "Badges & lanyards", "Signage & roll-ups", "Kits & packaging", "Print"];
-
-
+  const related = (await getAllWork()).filter((w) => w.services.includes("merch") && w.slug !== "credo-developer").slice(0, 2);
   return (
     <>
       {/* Hero: copy left, product mosaic right */}
@@ -56,11 +50,7 @@ export default async function MerchPage() {
         </div>
       </section>
 
-      <div className="relative z-10 border-y border-line bg-paper py-4">
-        <p className="container-x flex flex-wrap gap-x-5 gap-y-1 font-mono text-xs uppercase tracking-wider text-muted">
-          {categories.map((category) => <span key={category}>{category}</span>)}
-        </p>
-      </div>
+      <IncludedSection id="range"><MerchRange /></IncludedSection>
 
       {/* How it works */}
       <section className="relative z-10 bg-ink py-20 text-chalk md:py-28">
@@ -78,25 +68,6 @@ export default async function MerchPage() {
               </Reveal>
             ))}
           </ol>
-        </div>
-      </section>
-
-      <IncludedSection id="range"><MerchRange /></IncludedSection>
-      <section className="relative z-10 pb-24 md:pb-32">
-        <div className="container-x">
-
-          {/* Print sits beside the merch range */}
-          <Reveal className="grid gap-12 border-t border-line pt-10 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-              <p className="t-h3 mt-3">Print, under the same roof.</p>
-              <p className="mt-3 max-w-sm text-muted">Your print matches your merch, because the same team handles both.</p>
-            </div>
-            <ul className="flex flex-wrap content-start gap-2.5 lg:col-span-8">
-              {printList.map((p) => (
-                <li key={p} className="rounded-full border border-line px-4 py-2 text-sm">{p}</li>
-              ))}
-            </ul>
-          </Reveal>
         </div>
       </section>
 
@@ -138,42 +109,8 @@ export default async function MerchPage() {
         </section>
       )}
 
-      {/* Gifting + package */}
-      <section className="relative z-10 py-24 md:py-32">
-        <div className="container-x grid gap-4 lg:grid-cols-12">
-          <Reveal className="lg:col-span-7">
-            <Link href={`/services/${gifting.slug}`} className="group relative flex h-full min-h-[28rem] flex-col justify-end overflow-hidden rounded-3xl p-7 text-chalk md:p-10">
-              <Image src="/images/merch-selection/gift-link.webp" alt="Navy tote and coordinated gift items arranged together" fill sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
-              <span aria-hidden className="scrim absolute inset-0" />
-              <span className="relative">
-                <span className="t-h2 mt-3 block max-w-[16ch]">
-                  {gifting.statement.lead} <span className="text-accent">{gifting.statement.follow}</span>
-                </span>
-                <span className="mt-4 block max-w-md text-mist">We store your kits and send them on schedule, to every recipient, with tracking.</span>
-                <span className="mt-6 inline-flex items-center gap-2 font-medium">
-                  See Corporate Gifting <ArrowIcon className="size-5 text-accent transition-transform group-hover:translate-x-1.5" />
-                </span>
-              </span>
-            </Link>
-          </Reveal>
-          {pkg && (
-            <Reveal index={1} className="lg:col-span-5">
-              <div className="h-full rounded-3xl bg-paper p-7 md:p-10">
-                <p className="t-h2 mt-4">{pkg.name}</p>
-                <p className="mt-2 text-muted">{pkg.for} · {pkg.tag}</p>
-                <ul className="mt-6">
-                  {pkg.includes.map((item) => (
-                    <li key={item} className="border-t border-line py-3">{item}</li>
-                  ))}
-                </ul>
-                <Button href={`/packages#${pkg.slug}`} className="mt-6">See all packages</Button>
-              </div>
-            </Reveal>
-          )}
-        </div>
-      </section>
-
-      <ClosingCTA />
+      <ServicePackage service={service} />
+      <ClosingCTA href={quote} label="Get a merch quote" />
     </>
   );
 }

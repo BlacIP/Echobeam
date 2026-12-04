@@ -9,7 +9,7 @@ const briefs: Record<string, string> = {
   "credo-developer": "Launching Credo’s developer programme in Lagos.",
 };
 
-export function WorkGrid({ items }: { items: WorkMeta[] }) {
+export function WorkGrid({ items, captions = briefs }: { items: WorkMeta[]; captions?: Record<string, string> }) {
   return (
     <div className="grid gap-px md:grid-cols-2">
       {items.map((work, index) => {
@@ -26,7 +26,7 @@ export function WorkGrid({ items }: { items: WorkMeta[] }) {
             <div aria-hidden className="scrim absolute inset-0" />
             <div className="relative w-full p-6 md:p-[clamp(2rem,4vw,4rem)]">
               <h2 className="t-h2">{work.client}</h2>
-              <p className="t-body mt-2 max-w-[45ch]">{briefs[work.slug] ?? work.title}</p>
+              <p className="t-body mt-2 max-w-[45ch]">{captions[work.slug] ?? briefs[work.slug] ?? work.title}</p>
             </div>
           </Link>
         );

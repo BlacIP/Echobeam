@@ -9,3 +9,5 @@ To use one, copy it into `public/images/...` under a **new** filename, because `
 | `hero/` | `alt-media-wall.jpg`: the runner-up for the home hero. The site uses `public/images/hero/launch-stage.jpg`. |
 | `merch-first-batch/` | The first eight range photos for the Branded Merchandise & Print page. They were replaced by the `public/images/merch-selection/` set. |
 | `merch-selection/` | Four photos from the later merch selection that didn't make it onto the page. |
+| `service-heroes/` | Service-page hero candidates that weren't chosen: billboard, wireframes, shop handover, responsive work, Lagos conference. |
+| `digital-hero-review/` | The comparison sheet used to choose the Digital hero image. |

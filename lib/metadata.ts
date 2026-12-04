@@ -5,17 +5,17 @@ type PageDetails = {
   path: string;
   title: string;
   description: string;
-  image?: { src: string; alt: string };
+  image?: { src: string; alt: string; width?: number; height?: number };
   type?: "website" | "article";
 };
 
 export function pageMetadata({
   path, title, description, type = "website",
-  image = { src: "/images/hero/launch-stage.jpg", alt: "A speaker on stage at a brand launch" },
+  image = { src: "/images/echobeam-share.png", alt: "Echobeam wordmark on an ink background", width: 1200, height: 630 },
 }: PageDetails): Metadata {
   const pageTitle = path === "/" ? title : `${title} · ${site.name}`;
   const url = new URL(path, site.url).href;
-  const images = [{ url: new URL(image.src, site.url).href, alt: image.alt }];
+  const images = [{ url: new URL(image.src, site.url).href, alt: image.alt, width: image.width, height: image.height }];
   return {
     title: { absolute: pageTitle },
     description,

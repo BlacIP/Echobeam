@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState, type PointerEvent } from "react";
 import { createPortal } from "react-dom";
 import { includedList, includedRow } from "@/components/sections/IncludedSection";
@@ -25,13 +26,14 @@ export function MerchRange() {
         {range.map((item, index) => (
           <li key={item.title} className="min-w-0">
             <button type="button" aria-expanded={selected === index} aria-controls={`merch-details-${index}`}
-              className={`${includedRow} block w-full text-left`}
+              className={`${includedRow} flex w-full items-center justify-between gap-3 text-left`}
               onPointerEnter={(event) => follow(event, index)}
               onPointerMove={(event) => follow(event, index)}
               onPointerLeave={() => setPreview(null)}
               onBlur={() => setPreview(null)}
               onClick={() => { setSelected(selected === index ? null : index); setPreview(null); }}>
               {item.title}
+              <span aria-hidden className="text-muted md:hidden">{selected === index ? "−" : "+"}</span>
             </button>
             <div id={`merch-details-${index}`} hidden={selected !== index}>
               {selected === index && <>
@@ -39,6 +41,7 @@ export function MerchRange() {
                   <Image {...item.image} fill sizes="(min-width: 640px) 40vw, 92vw" className="object-contain object-left" />
                 </div>
                 <p className="py-4 text-sm text-muted">{item.examples}</p>
+                {item.link && <Link href={item.link.href} className="mb-4 inline-block text-sm font-medium underline underline-offset-4">{item.link.label}</Link>}
               </>}
             </div>
           </li>

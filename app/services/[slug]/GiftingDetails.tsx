@@ -1,15 +1,13 @@
 import Image from "next/image";
-import Link from "next/link";
-import { Button, TwoTone } from "@/components/ui/primitives";
+import { TwoTone } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/Reveal";
 import { WorkCard } from "@/components/sections/WorkCard";
 import type { Service } from "@/content/services";
-import type { Package } from "@/content/packages";
 import type { WorkMeta } from "@/lib/work";
 
-type Props = { steps: Service["steps"]; related: WorkMeta[]; pkg?: Package; others: Service[] };
+type Props = { steps: Service["steps"]; related: WorkMeta[] };
 
-export function GiftingDetails({ steps, related, pkg, others }: Props) {
+export function GiftingDetails({ steps, related }: Props) {
   return (
     <>
       <section className="relative z-10 bg-ink py-20 text-chalk md:py-28">
@@ -34,29 +32,13 @@ export function GiftingDetails({ steps, related, pkg, others }: Props) {
           </div>
         </div>
       </section>
-      <section className="relative z-10 py-20 md:py-28">
-        <div className="container-x">
-          <div className="grid items-start gap-12 lg:grid-cols-12">
-            {related.length > 0 && <div className="space-y-6 lg:col-span-7">
-              {related.map(work => <WorkCard key={work.slug} work={work} />)}
-            </div>}
-            {pkg && <div className="space-y-6 lg:col-span-5">
-              <div className="rounded-3xl bg-paper p-7 md:p-10">
-                <p className="text-sm text-muted">{pkg.tag}</p>
-                <h2 className="t-h2 mt-4">{pkg.name}</h2>
-                <p className="mt-3 text-muted">{pkg.for}</p>
-                <ul className="my-7 border-b border-line">
-                  {pkg.includes.map(item => <li className="border-t border-line py-3" key={item}>{item}</li>)}
-                </ul>
-                <Button href={`/packages#${pkg.slug}`}>View package</Button>
-              </div>
-            </div>}
+      {related.length > 0 && (
+        <section className="relative z-10 py-20 md:py-28">
+          <div className="container-x grid gap-12 md:grid-cols-2">
+            {related.map(work => <WorkCard key={work.slug} work={work} />)}
           </div>
-          <nav aria-label="Explore more services" className="mt-14 flex flex-wrap items-baseline gap-x-8 gap-y-4 border-t border-line pt-6">
-            {others.map(s => <Link key={s.slug} href={`/services/${s.slug}`} className="underline-offset-4 hover:underline">{s.title}</Link>)}
-          </nav>
-        </div>
-      </section>
+        </section>
+      )}
     </>
   );
 }

@@ -5,7 +5,7 @@ When someone presses **Send brief** on `/contact`, the website does two things a
 1. **Emails the brief** to info@echobeamdigital.com through your Zoho Mail account. The subject reads "New project brief — Name (Company)", and pressing Reply answers the client directly.
 2. **Adds a row** to a Google Sheet as a backup, with a **Status** column you can use to track leads.
 
-If one of the two fails, the brief still counts as received through the other. If neither is set up, briefs are only printed in the server log.
+If one of the two fails, the brief still counts as received through the other. If neither is set up, the form directs visitors to email or call the studio.
 
 All the secrets below go into the app's **environment variables in Aeroplane**. For local testing you can use a `.env` file instead. Never commit secrets to git and never paste them into chat.
 

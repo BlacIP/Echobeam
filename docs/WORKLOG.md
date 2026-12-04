@@ -10,6 +10,104 @@ For each entry, record:
 
 The current state and the rules live in [../AGENTS.md](../AGENTS.md). This file is the history.
 
+## 2026-12-04 — Local dev port
+
+`npm run dev` now always serves on http://localhost:3030 (`next dev -p 3030` in `package.json`). README and AGENTS.md updated. Production is unchanged: `npm start` still uses the port Aeroplane provides.
+
+## 2026-12-04 — Studio contact number
+
+Updated the displayed studio number and its call and WhatsApp links in `content/site.ts`.
+
+## 2026-12-04 — Services, Packages, Work metadata and enquiries
+
+Removed the repeated package comparison from Services, exposed mobile service summaries and grouped Packages by one-off and monthly work. Work metadata now uses published project data. Improved Contact touch targets, error focus and brief retention after validation, and linked the privacy notice from the form. Removed the log-only success fallback. Updated Privacy to describe the fields and configured delivery providers. The owner still needs to confirm the retention period and lawful basis with their privacy reviewer. Browser checks covered 320px, 390px and 1440px without sending a valid brief.
+
+## 2026-12-04 — Brand Strategy & Identity review
+
+Replaced the stationery hero with a Magnific-generated concept for a fictional tea brand. The window lettering and cartons demonstrate one identity across physical applications. Magnific Personal creation nVwk91XYQD, 65 credits.
+
+Grouped all ten capabilities under Strategy, Identity and Application, clarified the handover and linked both “Discuss your brand” buttons to the Brand brief. The identity showcase is deferred until a project is selected.
+
+Reviewed the page at 390px and 1440px. The service model has concrete examples that could clarify the deliverables, and the closing enquiry currently loses the Brand selection. No page edits were made during the review.
+
+## 2026-12-04 — Corporate Gifting review
+
+Grouped the three gifting occasions above the six fulfilment services. The closing “Discuss your gifting brief” button opens the contact form with Corporate Gifting selected.
+
+Removed the Credo meetup tile from Corporate Gifting. Reviewed the remaining service list, process, package and enquiry links.
+
+## 2026-12-04 — Events hero source
+
+Checked the original Events list against the revised page and restored explicit wording for event strategy and theme in the planning card.
+
+Featured the Credo speaker photograph directly below the Events hero. Separated event formats from production responsibilities and connected the closing enquiry to the Events brief.
+
+Switched Events to the supplied 1600 × 901 WebP original without re-encoding it. The menu and social preview share the service image.
+
+## 2026-12-03 — Events hero and page review
+
+Applied the owner’s InnovateAI conference photograph to Events and reused the homepage’s full-screen hero layout with the existing Events copy. Checked the stage framing on desktop and mobile. Reviewed the sections below the hero against Livespot360 and Balmoral, with the Credo launch identified as the first project to bring forward.
+
+## 2026-12-03 — Merch page review
+
+Moved the eight product categories directly below the hero and folded the print list into their examples. Mobile accordion rows now indicate their open or closed state. Moved the Corporate Gifting link into Corporate gift kits and routed the closing quote button to the Merch brief.
+
+Removed the Credo meetup from the Merch page’s related projects. Its project entry still credits the merchandise work.
+
+Reviewed the rendered Merch page at 390px and 1440px. Identified repeated product lists, the single half-width Credo card and the generic closing enquiry link. No page edits were made in this review.
+
+## 2026-12-03 — Service package links
+
+Applied Digital’s two-column package layout to all six service pages through `ServicePackage`. Each page asks a service-specific question and links to its package. Removed the repeated service directories and retained the contextual links from Campaigns to Events and from Merch to Corporate Gifting.
+
+## 2026-12-03 — Campaigns & Activations page review
+
+Replaced the standalone Credo feature with the Our Projects grid component. The campaign caption now sits on the full-width photograph using the portfolio’s type, tint and hover treatment.
+
+Switched the shared Campaigns hero to the owner’s choice, the illuminated street billboard from https://www.pinterest.com/pin/1099582065818440160/.
+
+Selected the second of the owner’s five Pinterest references for the campaign hero. The Eviso Creative Independence Day billboard mockup is temporary third-party imagery, sourced from https://www.pinterest.com/pin/1101833865137525815/. The shared service image also supplies the menu and social preview. The owner is handling licensing.
+
+Implemented the approved changes in the service template, campaign content and closing CTA. The Credo launch now follows the hero with a wide venue photograph and caption. Grouped the social deliverables, linked Events from the list and connected both campaign enquiry buttons to the preselected brief.
+
+Inspected the local page at desktop and mobile widths. The Events deliverable has no link to its focus page, and the single Credo project sits in a two-column grid below the process section. Reviewed the layout and links without changing the page.
+
+## 2026-12-03 — Services mega menu previews
+
+Updated `components/layout/MegaMenu.tsx` to show the four Merch hero tiles in their original order on hover and keyboard focus. The menu reads the same mosaic as the landing page. The other five service previews already share their hero image source.
+
+## 2026-12-03 — Digital service hero
+
+Restored the Digital introduction from the owner’s screenshot in `content/services.ts`. E-commerce remains in the service summary and deliverables.
+
+Added online shops to the Digital introduction and service summary, and listed e-commerce website design and development in the deliverables and service model.
+
+Reviewed the full Digital page. Consolidated related deliverables, clarified the build process, shortened the Brand Launch cross-link and routed the closing enquiry to the Digital brief.
+
+Applied the owner’s choice, option 6 from the Digital hero review (Magnific stock 426511070), to the Digital hero and its social preview.
+
+Prepared six Magnific options for review in `assets/unused/digital-hero-review/`, alongside the original laptop image. The HTML comparison includes desktop and mobile screenshots. Option 2 uses the stock preview resolution.
+
+Replaced the retail handover with a licensed Magnific photograph of a designer reviewing mobile wireframes beside a phone interface (34523273). The photo illustrates the Digital service and supplies its social preview.
+
+Previewed a licensed Magnific stock photograph of a shop-counter handover (53950550) as the Digital hero and share image.
+
+Restored the owner’s preferred two-tone headline, “Your brand, working online.”
+
+Replaced the stock laptop with a desktop and phone composition of Echobeam’s actual Work page. Updated the Digital headline, service description and launch step, and tightened its mobile hero spacing.
+
+## 2026-12-03 — Digital product development
+
+Added product design and development to the existing Digital pillar, homepage introduction, metadata and service model. The Digital process now covers product user journeys alongside website delivery.
+
+## 2026-12-03 — Branded link preview
+
+Created a 1200 × 630 share image from the studio wordmark on Ink. The homepage preview uses the studio tagline and a concise description. Pages with their own preview photography retain it.
+
+## 2026-12-03 — Notes index heading
+
+Applied the shared framed header and compact Work-page spacing to the Notes index. The heading and metadata now use “Our notes”.
+
 ## 2026-12-03 — eTranzact and Onitiri case studies hidden
 
 The owner chose to keep only Credo live for now. The eTranzact and Onitiri drafts moved to `content/work-drafts/`, which the site doesn't read. To publish one, move it back into `content/work/`.
