@@ -6,7 +6,7 @@ The Echobeam studio website: Next.js (App Router) + Tailwind + MDX. Hosted on Ec
 - Design rules: [brand/echobeam-design-language.md](brand/echobeam-design-language.md)
 - Architecture and hosting: [docs/site-architecture.md](docs/site-architecture.md)
 - Services content source: [docs/service-model.md](docs/service-model.md)
-- Company profile 2026 (PDF + PPTX): [docs/profile/](docs/profile/)
+- Company profile 2026 and sales templates (PDF): [docs/documents/](docs/documents/)
 
 ## Run it locally
 

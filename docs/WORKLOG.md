@@ -10,6 +10,31 @@ For each entry, record:
 
 The current state and the rules live in [../AGENTS.md](../AGENTS.md). This file is the history.
 
+## 2026-12-05 — Company profile rebuilt, three sales templates
+
+The owner said the profile had drifted from the website, and asked for it to be updated. They also asked for three sales document templates saved in the repo as downloadable PDFs.
+
+- **What changed.** Everything is in `docs/documents/`. The documents are HTML sources (`src/`, shared `styles.css`) rendered to PDF by headless Chrome (`render.mjs`). Output is in `pdf/`.
+- **Company Profile 2026** (14 slides, 16:9). Rebuilt from the website's content and photos.
+  - It uses the four pillars, with Events and Corporate Gifting as focus areas.
+  - It has the new phone number, the Credo Developer Meetup case study, the current packages, and sectors and clients.
+  - The gifting slide uses `gift-link.webp` because `packing.webp` shows a third-party logo.
+- **Outbound offer, targeted** (A4, 4 pages). For companies with no brief where we've spotted something specific. The core page is "What we noticed. What we'd do."
+- **Outbound offer, year-end** (A4, 4 pages). For when there's nothing specific to point at. It leads with seasonal moments: client gifts, staff appreciation, 2027 desk sets and new starters. It also has a production deadline bar.
+- **Proposal** (A4, 8 pages). For use after a brief. It covers what we heard, recommendation, scope tables, timeline, three investment options with VAT, why Echobeam, terms and sign-off.
+- **Decisions.**
+  - The owner agreed three document types, with the outbound offer in two variants.
+  - Fields still to fill are yellow with a dashed underline.
+  - Photos are converted to 2000px JPEGs at render time. Total size dropped from 63 MB to 10 MB.
+- **Replaced.** `docs/profile/` (PDF/PPTX) and the hosted Claude deck are out of date. They're kept until the owner approves removal. Docs indexes, README and AGENTS.md now point to `docs/documents/`.
+- **Open.**
+  - Starting prices and lead times in the templates are left as `[ ]` for the owner.
+  - The owner asked for social media screens (10+) in a new Figma file next.
+
+## 2026-12-04 — Homepage hero shortlist
+
+Compared two Magnific stock previews and an existing Credo photograph with the current stage hero in the homepage layout at 1440px and 390px. Saved the comparison in `assets/unused/home-hero-review/index.html` for image selection.
+
 ## 2026-12-04 — Local dev port
 
 `npm run dev` now always serves on http://localhost:3030 (`next dev -p 3030` in `package.json`). README and AGENTS.md updated. Production is unchanged: `npm start` still uses the port Aeroplane provides.

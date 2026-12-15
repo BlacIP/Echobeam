@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<title>Echobeam Proposal (template)</title>
+<link rel="stylesheet" href="styles.css" />
+<style>
+  @page { size: A4; margin: 0; }
+  .sec-no { font-family: var(--display); font-weight: 600; font-size: 14px; color: var(--soft); }
+  .goals > li { grid-template-columns: 36px 1fr; padding: 14px 0; }
+  .goals .num { font-size: 18px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .svc-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .svc-pick > div { border: 1px solid var(--line); border-radius: 14px; padding: 18px 18px; min-height: 84px; }
+  .svc-pick .t { font-family: var(--display); font-weight: 600; font-size: 15px; letter-spacing: -0.3px; }
+  .svc-pick .d { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+  .svc-pick .on { background: var(--ink); color: var(--chalk); border-color: var(--ink); }
+  .svc-pick .on .d { color: var(--mist); }
+  .block-title { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--ink); padding-bottom: 8px; margin-top: 26px; }
+  .timeline { position: relative; }
+  .tl-row { display: grid; grid-template-columns: 170px 1fr; align-items: center; border-top: 1px solid var(--line); padding: 14px 0; }
+  .tl-row:last-child { border-bottom: 1px solid var(--line); }
+  .tl-track { position: relative; height: 22px; background: repeating-linear-gradient(90deg, transparent 0, transparent calc(12.5% - 1px), var(--line) calc(12.5% - 1px), var(--line) 12.5%); }
+  .tl-bar { position: absolute; top: 3px; height: 16px; border-radius: 8px; background: var(--ink); }
+  .tl-bar.accent { background: var(--accent); border: 1px solid var(--ink); }
+  .weeks { display: grid; grid-template-columns: repeat(8, 1fr); margin-left: 170px; font-size: 10px; color: var(--muted); padding-bottom: 6px; }
+  .options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .options .card { padding: 20px; display: flex; flex-direction: column; }
+  .options .name { font-family: var(--display); font-weight: 600; font-size: 19px; margin-top: 10px; letter-spacing: -0.4px; }
+  .options .price { font-family: var(--display); font-weight: 600; font-size: 22px; margin-top: 8px; letter-spacing: -0.5px; }
+  .options ul { margin-top: 10px; }
+  .options li { border-top: 1px solid var(--line); padding: 7px 0; font-size: 12px; }
+  .options .ink li { border-color: var(--line-dark); }
+  .terms > li { grid-template-columns: 150px 1fr; padding: 11px 0; font-size: 12px; line-height: 1.5; }
+  .terms .k { font-weight: 600; }
+  .sign { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .sign .line { border-bottom: 1px solid var(--ink); height: 34px; }
+  .sign .cap { font-size: 10.5px; color: var(--muted); margin-top: 5px; }
+</style>
+</head>
+<body class="a4">
+
+<!-- 1 · Cover -->
+<section class="page">
+  <div class="a4-cover-photo dark on-photo">
+    <img class="photo" src="../../../public/images/stock/team-collab.jpg" alt="" />
+    <div class="scrim"></div>
+  </div>
+  <div class="a4-cover-top">
+    <img class="logo" src="../../../public/logo-light.svg" alt="echobeam" />
+    <span class="label" style="color: var(--mist)">Proposal · <span class="fill">EB-P-[YYMM-01]</span></span>
+  </div>
+  <div class="a4-cover-title on-photo" style="color: var(--chalk)">
+    <p class="label" style="color: var(--mist)">Prepared for <span class="fill">[Client company]</span></p>
+    <h1 class="display" style="margin-top: 14px"><span class="fill">[Project title]</span> <span class="accent">— our proposal.</span></h1>
+  </div>
+  <div class="a4-cover-body">
+    <p class="body" style="font-size: 16px; line-height: 1.55; max-width: 52ch">Thank you for sharing your brief. This document sets out what we heard, what we recommend, what it will cost and how we’ll get it done.</p>
+    <dl class="kv" style="margin-top: 30px; max-width: 460px">
+      <dt>Prepared for</dt><dd><span class="fill">[Contact name]</span>, <span class="fill">[Role]</span></dd>
+      <dt>Prepared by</dt><dd><span class="fill">[Your name]</span>, Echobeam</dd>
+      <dt>Date</dt><dd><span class="fill">[DD Month 2026]</span></dd>
+      <dt>Valid until</dt><dd><span class="fill">[DD Month 2026]</span> <span class="muted">(30 days)</span></dd>
+    </dl>
+  </div>
+  <div class="foot"><span>Echobeam · Proposal for <span class="fill">[Client]</span></span><span>01</span></div>
+</section>
+
+<!-- 2 · What we heard -->
+<section class="page">
+  <p class="sec-no">01</p>
+  <h2 class="h2" style="margin-top: 6px">What we heard. <span class="soft">In your words.</span></h2>
+  <p class="body muted" style="margin-top: 14px; max-width: 60ch">A summary of your brief and our conversation on <span class="fill">[date]</span>. If anything here isn’t right, tell us before we go further — everything else in this proposal is built on it.</p>
+
+  <h3 class="h3" style="margin-top: 28px">The background</h3>
+  <p class="body" style="margin-top: 8px"><span class="fill">[Two or three sentences on where the client is now: the business, what’s changing and why they’re looking for help.]</span></p>
+
+  <h3 class="h3" style="margin-top: 26px">What you want to achieve</h3>
+  <ol class="rows goals" style="margin-top: 8px">
+    <li><span class="num">01</span><span class="body"><span class="fill">[Goal, e.g. “Launch the new brand across all 12 branches by March.”]</span></span></li>
+    <li><span class="num">02</span><span class="body"><span class="fill">[Goal, e.g. “Give every new starter a welcome kit on day one.”]</span></span></li>
+    <li><span class="num">03</span><span class="body"><span class="fill">[Goal]</span></span></li>
+  </ol>
+
+  <div class="two" style="margin-top: 26px">
+    <div class="card"><p class="label muted">Who it’s for</p><p class="body" style="margin-top: 8px"><span class="fill">[Audience: customers, staff, partners, event guests…]</span></p></div>
+    <div class="card"><p class="label muted">Success looks like</p><p class="body" style="margin-top: 8px"><span class="fill">[How we’ll both know it worked.]</span></p></div>
+    <div class="card"><p class="label muted">Key dates</p><p class="body" style="margin-top: 8px"><span class="fill">[Deadlines, launch or event dates.]</span></p></div>
+    <div class="card"><p class="label muted">Budget guide</p><p class="body" style="margin-top: 8px"><span class="fill">[Budget shared, or “to be confirmed”.]</span></p></div>
+  </div>
+  <div class="foot"><span>Echobeam · Proposal for <span class="fill">[Client]</span></span><span>02</span></div>
+</section>
+
+<!-- 3 · Our recommendation -->
+<section class="page">
+  <p class="sec-no">02</p>
+  <h2 class="h2" style="margin-top: 6px">Our recommendation.</h2>
+  <p class="body" style="margin-top: 16px; font-size: 16px; line-height: 1.55"><span class="fill">[One paragraph on the approach: the idea, why it fits the goals above, and what makes it work. Keep it plain — the detail comes in the scope.]</span></p>
+
+  <div class="card ink" style="margin-top: 24px">
+    <p class="label accent">Why this approach</p>
+    <ul class="hairlist one" style="margin-top: 10px">
+      <li><span class="fill">[Reason 1, linked to a goal]</span></li>
+      <li><span class="fill">[Reason 2]</span></li>
+      <li><span class="fill">[Reason 3]</span></li>
+    </ul>
+  </div>
+
+  <h3 class="h3" style="margin-top: 28px">Services involved</h3>
+  <p class="small muted" style="margin-top: 4px">Highlighted services are part of this proposal.</p>
+  <div class="svc-pick" style="margin-top: 12px">
+    <div class="on"><p class="t">01 · Brand Strategy &amp; Identity</p><p class="d">Positioning, naming, identity and guidelines.</p></div>
+    <div><p class="t">02 · Digital</p><p class="d">Websites, online shops, digital products, UI design, decks and reports.</p></div>
+    <div><p class="t">03 · Campaigns &amp; Activations</p><p class="d">Social, motion, out-of-home and activations.</p></div>
+    <div><p class="t">↳ Events</p><p class="d">From concept to the last guest out.</p></div>
+    <div class="on"><p class="t">04 · Branded Merchandise &amp; Print</p><p class="d">Branded stationery, apparel and print, made to your standard.</p></div>
+    <div><p class="t">↳ Corporate Gifting</p><p class="d">Kits designed, stored, sent on schedule and tracked.</p></div>
+  </div>
+  <div class="foot"><span>Echobeam · Proposal for <span class="fill">[Client]</span></span><span>03</span></div>
+</section>
+
+<!-- 4 · Scope of work -->
+<section class="page">
+  <p class="sec-no">03</p>
+  <h2 class="h2" style="margin-top: 6px">Scope of work. <span class="soft">Exactly what you get.</span></h2>
+  <p class="body muted" style="margin-top: 14px; max-width: 60ch">Use one block per service. Design work is listed by deliverable; production work by item and quantity.</p>
+
+  <div class="block-title"><span class="h3"><span class="fill">[Service, e.g. Brand Strategy &amp; Identity]</span></span><span class="small muted">Design deliverables</span></div>
+  <table style="margin-top: 6px">
+    <thead><tr><th style="width: 34%">Deliverable</th><th>What it includes</th><th class="r" style="width: 16%">Revisions</th></tr></thead>
+    <tbody>
+      <tr><td><span class="fill">[e.g. Brand discovery workshop]</span></td><td><span class="fill">[Half-day session, research summary]</span></td><td class="r">—</td></tr>
+      <tr><td><span class="fill">[e.g. Visual identity]</span></td><td><span class="fill">[Logo, colour, type, 2 initial routes]</span></td><td class="r"><span class="fill">[2]</span> rounds</td></tr>
+      <tr><td><span class="fill">[e.g. Brand guidelines]</span></td><td><span class="fill">[PDF guide, print and screen files]</span></td><td class="r"><span class="fill">[1]</span> round</td></tr>
+      <tr><td><span class="fill">[Deliverable]</span></td><td><span class="fill">[Details]</span></td><td class="r"><span class="fill">[ ]</span></td></tr>
+      <tr><td><span class="fill">[Deliverable]</span></td><td><span class="fill">[Details]</span></td><td class="r"><span class="fill">[ ]</span></td></tr>
+      <tr><td><span class="fill">[Deliverable]</span></td><td><span class="fill">[Details]</span></td><td class="r"><span class="fill">[ ]</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="block-title"><span class="h3"><span class="fill">[Service, e.g. Branded Merchandise &amp; Print]</span></span><span class="small muted">Production items</span></div>
+  <table style="margin-top: 6px">
+    <thead><tr><th style="width: 30%">Item</th><th>Specification</th><th class="r" style="width: 12%">Qty</th><th class="r" style="width: 16%">Unit (₦)</th></tr></thead>
+    <tbody>
+      <tr><td><span class="fill">[e.g. Branded tee]</span></td><td><span class="fill">[Cotton, 2-colour print, S–XXL]</span></td><td class="r"><span class="fill">[ ]</span></td><td class="r"><span class="fill">[ ]</span></td></tr>
+      <tr><td><span class="fill">[e.g. Notebook]</span></td><td><span class="fill">[A5, hardcover, debossed logo]</span></td><td class="r"><span class="fill">[ ]</span></td><td class="r"><span class="fill">[ ]</span></td></tr>
+      <tr><td><span class="fill">[e.g. Gift box]</span></td><td><span class="fill">[Rigid box, printed sleeve, insert]</span></td><td class="r"><span class="fill">[ ]</span></td><td class="r"><span class="fill">[ ]</span></td></tr>
+      <tr><td><span class="fill">[Item]</span></td><td><span class="fill">[Specification]</span></td><td class="r"><span class="fill">[ ]</span></td><td class="r"><span class="fill">[ ]</span></td></tr>
+      <tr><td><span class="fill">[Item]</span></td><td><span class="fill">[Specification]</span></td><td class="r"><span class="fill">[ ]</span></td><td class="r"><span class="fill">[ ]</span></td></tr>
+      <tr><td><span class="fill">[Item]</span></td><td><span class="fill">[Specification]</span></td><td class="r"><span class="fill">[ ]</span></td><td class="r"><span class="fill">[ ]</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="two" style="margin-top: 24px">
+    <div class="card"><p class="label muted">Included</p><p class="body" style="margin-top: 8px"><span class="fill">[e.g. Samples for approval, delivery to one Lagos address, project management.]</span></p></div>
+    <div class="card"><p class="label muted">Not included</p><p class="body" style="margin-top: 8px"><span class="fill">[e.g. Photography, paid media spend, delivery outside Lagos.]</span></p></div>
+  </div>
+  <div class="foot"><span>Echobeam · Proposal for <span class="fill">[Client]</span></span><span>04</span></div>
+</section>
+
+<!-- 5 · Process & timeline -->
+<section class="page">
+  <p class="sec-no">04</p>
+  <h2 class="h2" style="margin-top: 6px">How we’ll get there. <span class="soft">And when.</span></h2>
+  <p class="body muted" style="margin-top: 14px; max-width: 60ch">Week one starts when we receive the signed approval and deposit. Dates depend on feedback arriving on time; we’ll flag anything that could move them.</p>
+
+  <div class="timeline" style="margin-top: 30px">
+    <div class="weeks"><span>Wk 1</span><span>Wk 2</span><span>Wk 3</span><span>Wk 4</span><span>Wk 5</span><span>Wk 6</span><span>Wk 7</span><span>Wk 8</span></div>
+    <div class="tl-row"><div><p class="h3" style="font-size: 15px">Kick-off &amp; discovery</p><p class="small muted"><span class="fill">[dates]</span></p></div><div class="tl-track"><span class="tl-bar" style="left: 0; width: 18%"></span></div></div>
+    <div class="tl-row"><div><p class="h3" style="font-size: 15px">Design</p><p class="small muted"><span class="fill">[dates]</span></p></div><div class="tl-track"><span class="tl-bar" style="left: 12.5%; width: 32%"></span></div></div>
+    <div class="tl-row"><div><p class="h3" style="font-size: 15px">Your approval</p><p class="small muted"><span class="fill">[date]</span></p></div><div class="tl-track"><span class="tl-bar accent" style="left: 43%; width: 7%"></span></div></div>
+    <div class="tl-row"><div><p class="h3" style="font-size: 15px">Samples &amp; production</p><p class="small muted"><span class="fill">[dates]</span></p></div><div class="tl-track"><span class="tl-bar" style="left: 50%; width: 30%"></span></div></div>
+    <div class="tl-row"><div><p class="h3" style="font-size: 15px">Delivery &amp; handover</p><p class="small muted"><span class="fill">[date]</span></p></div><div class="tl-track"><span class="tl-bar" style="left: 80%; width: 20%"></span></div></div>
+  </div>
+  <p class="small muted" style="margin-top: 10px">Adjust the bars and labels to match the project. Yellow marks a decision we need from you.</p>
+
+  <h3 class="h3" style="margin-top: 30px">What we’ll need from you</h3>
+  <ul class="hairlist" style="margin-top: 10px">
+    <li><span class="fill">[A main contact who can approve work]</span></li>
+    <li><span class="fill">[Logo files and any brand guidelines]</span></li>
+    <li><span class="fill">[Feedback within 3 working days]</span></li>
+    <li><span class="fill">[Delivery addresses and recipient list]</span></li>
+  </ul>
+  <div class="foot"><span>Echobeam · Proposal for <span class="fill">[Client]</span></span><span>05</span></div>
+</section>
+
+<!-- 6 · Investment -->
+<section class="page">
+  <p class="sec-no">05</p>
+  <h2 class="h2" style="margin-top: 6px">Investment.</h2>
+  <p class="body muted" style="margin-top: 14px; max-width: 60ch">Choose the option that fits. You can also mix: we’ll adjust the scope and confirm the price in writing.</p>
+
+  <div class="options" style="margin-top: 22px">
+    <div class="card"><span class="chip small" style="align-self: flex-start">Essential</span><p class="name"><span class="fill">[Option name]</span></p><p class="price">₦<span class="fill">[ ]</span></p>
+      <ul><li><span class="fill">[What’s in it]</span></li><li><span class="fill">[What’s in it]</span></li><li><span class="fill">[What’s in it]</span></li></ul></div>
+    <div class="card ink"><span class="chip small" style="align-self: flex-start">Recommended</span><p class="name"><span class="fill">[Option name]</span></p><p class="price">₦<span class="fill">[ ]</span></p>
+      <ul><li><span class="fill">[Everything in Essential]</span></li><li><span class="fill">[Plus…]</span></li><li><span class="fill">[Plus…]</span></li></ul></div>
+    <div class="card"><span class="chip small" style="align-self: flex-start">Full</span><p class="name"><span class="fill">[Option name]</span></p><p class="price">₦<span class="fill">[ ]</span></p>
+      <ul><li><span class="fill">[Everything in Recommended]</span></li><li><span class="fill">[Plus…]</span></li><li><span class="fill">[Plus…]</span></li></ul></div>
+  </div>
+
+  <h3 class="h3" style="margin-top: 26px">Breakdown: <span class="fill">[Recommended option]</span></h3>
+  <table style="margin-top: 8px">
+    <thead><tr><th>Item</th><th class="r" style="width: 22%">Amount (₦)</th></tr></thead>
+    <tbody>
+      <tr><td><span class="fill">[Design work]</span></td><td class="r"><span class="fill">[ ]</span></td></tr>
+      <tr><td><span class="fill">[Production items]</span></td><td class="r"><span class="fill">[ ]</span></td></tr>
+      <tr><td><span class="fill">[Delivery &amp; logistics]</span></td><td class="r"><span class="fill">[ ]</span></td></tr>
+      <tr><td>Subtotal</td><td class="r"><span class="fill">[ ]</span></td></tr>
+      <tr><td>VAT (7.5%)</td><td class="r"><span class="fill">[ ]</span></td></tr>
+      <tr class="total"><td>Total</td><td class="r">₦<span class="fill">[ ]</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="two" style="margin-top: 22px">
+    <div class="card paper"><p class="label muted">Payment</p><p class="body" style="margin-top: 8px"><span class="fill">[60]</span>% deposit on approval, <span class="fill">[40]</span>% on delivery. Production orders: <span class="fill">[70/30]</span>.</p></div>
+    <div class="card paper"><p class="label muted">Valid until</p><p class="body" style="margin-top: 8px"><span class="fill">[DD Month 2026]</span>. Production prices may change after this date.</p></div>
+  </div>
+  <div class="foot"><span>Echobeam · Proposal for <span class="fill">[Client]</span></span><span>06</span></div>
+</section>
+
+<!-- 7 · Why Echobeam -->
+<section class="page">
+  <p class="sec-no">06</p>
+  <h2 class="h2" style="margin-top: 6px">Why Echobeam. <span class="soft">One team, start to finish.</span></h2>
+  <p class="body muted" style="margin-top: 14px; max-width: 60ch">Strategy, design, digital and production sit under one roof in Lagos. You deal with one team, and nothing gets lost between suppliers.</p>
+
+  <div class="grid" style="grid-template-columns: 1.3fr 1fr; gap: 12px; height: 330px; margin-top: 24px">
+    <div class="rounded"><img class="photo" src="../../../public/images/work/credo-developer/meetup.webp" alt="" /></div>
+    <div class="grid" style="grid-template-rows: 1fr 1fr; gap: 12px">
+      <div class="rounded"><img class="photo" src="../../../public/images/work/credo-developer/merch-box.webp" alt="" /></div>
+      <div class="rounded"><img class="photo" src="../../../public/images/work/credo-developer/printed-materials.webp" alt="" /></div>
+    </div>
+  </div>
+  <div class="row between" style="margin-top: 14px; gap: 24px">
+    <div><p class="h3">Credo Developer Meetup, Lagos</p><p class="small muted" style="margin-top: 4px; max-width: 58ch">We planned and delivered Credo’s first developer meetup, from the venue setup and event print to the merchandise boxes attendees took home.</p></div>
+    <p class="small muted" style="white-space: nowrap">Credo · 2026</p>
+  </div>
+  <p class="note small" style="margin-top: 6px">Swap in the project most relevant to this client.</p>
+
+  <div class="grid" style="grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 22px">
+    <div class="card"><p class="h3">Since 2018</p><p class="small muted" style="margin-top: 6px">First as Edge Media, now Echobeam.</p></div>
+    <div class="card"><p class="h3">Made in Lagos</p><p class="small muted" style="margin-top: 6px">Design, print and production managed locally.</p></div>
+    <div class="card"><p class="h3">Delivered</p><p class="small muted" style="margin-top: 6px">Installed, set up, or sent to every door.</p></div>
+  </div>
+  <div style="margin-top: 22px">
+    <p class="label muted">Trusted by</p>
+    <p class="h3" style="margin-top: 8px; font-size: 17px">eTranzact · Credo · Beauty Hut · Arlington Insurance Brokers · Brisktrade · Paylode</p>
+  </div>
+  <div class="foot"><span>Echobeam · Proposal for <span class="fill">[Client]</span></span><span>07</span></div>
+</section>
+
+<!-- 8 · Terms & approval -->
+<section class="page">
+  <p class="sec-no">07</p>
+  <h2 class="h2" style="margin-top: 6px">Terms &amp; approval.</h2>
+
+  <ul class="rows terms" style="margin-top: 20px">
+    <li><span class="k">Revisions</span><span>Each design deliverable includes the rounds shown in the scope. Further changes are quoted before we make them.</span></li>
+    <li><span class="k">Approvals</span><span>Production starts only after you approve the final artwork or sample in writing. Changes after approval may affect price and dates.</span></li>
+    <li><span class="k">Quantities</span><span>Print and merchandise runs can vary by up to <span class="fill">[5]</span>% of the ordered quantity. You’re charged for what we deliver.</span></li>
+    <li><span class="k">Delivery</span><span>Included to <span class="fill">[one Lagos address]</span>. Other locations are quoted separately.</span></li>
+    <li><span class="k">Ownership</span><span>Final artwork and files become yours once the project is paid in full. We may show the work in our portfolio unless you ask us not to.</span></li>
+    <li><span class="k">Cancellation</span><span>The deposit covers work already started. Production items ordered before cancellation are charged at cost.</span></li>
+    <li><span class="k">Validity</span><span>This proposal is valid until <span class="fill">[DD Month 2026]</span>.</span></li>
+  </ul>
+
+  <div class="ask" style="margin-top: 28px">
+    <h3 class="h2" style="font-size: 28px">Ready to start? <span class="accent">Here’s how.</span></h3>
+    <div class="next4" style="margin-top: 16px">
+      <div style="border-color: var(--chalk)"><p class="n" style="color: var(--mist)">01</p><p class="t">Approve</p><p style="color: var(--mist)">Sign below or reply “approved”, naming your option.</p></div>
+      <div style="border-color: var(--chalk)"><p class="n" style="color: var(--mist)">02</p><p class="t">Deposit</p><p style="color: var(--mist)">We send the deposit invoice the same day.</p></div>
+      <div style="border-color: var(--chalk)"><p class="n" style="color: var(--mist)">03</p><p class="t">Kick-off</p><p style="color: var(--mist)">We start within <span class="fill">[3]</span> working days.</p></div>
+      <div style="border-color: var(--chalk)"><p class="n" style="color: var(--mist)">04</p><p class="t">Deliver</p><p style="color: var(--mist)">On the dates agreed in this proposal.</p></div>
+    </div>
+  </div>
+
+  <div class="sign" style="margin-top: 28px">
+    <div><p class="label muted">For <span class="fill">[Client company]</span></p><div class="line"></div><p class="cap">Name, role and signature</p><div class="line" style="height: 26px"></div><p class="cap">Date · Option chosen</p></div>
+    <div><p class="label muted">For Echobeam</p><div class="line"></div><p class="cap">Name, role and signature</p><div class="line" style="height: 26px"></div><p class="cap">Date</p></div>
+  </div>
+  <div class="foot"><span>Echobeam · +234 814 073 4966 · info@echobeamdigital.com · echobeamdigital.com</span><span>08</span></div>
+</section>
+
+</body>
+</html>
