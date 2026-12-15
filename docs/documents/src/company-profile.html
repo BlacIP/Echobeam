@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<title>Echobeam Company Profile 2026</title>
+<link rel="stylesheet" href="styles.css" />
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  .cover-top { position: absolute; top: 56px; left: 72px; right: 72px; display: flex; justify-content: space-between; align-items: center; }
+  .cover-bottom { position: absolute; left: 72px; right: 72px; bottom: 56px; }
+  .meta-row { display: flex; justify-content: space-between; border-top: 1px solid var(--line-dark); padding-top: 20px; margin-top: 36px; color: var(--mist); font-size: 17px; }
+  .trio { margin-top: auto; border-bottom: 1px solid var(--line); }
+  .trio > div { display: grid; grid-template-columns: 200px 1fr; align-items: baseline; border-top: 1px solid var(--line); padding: 16px 0; }
+  .svc-rows > li { grid-template-columns: 90px 1fr 1fr; padding: 24px 0; }
+  .svc-rows .h3 { font-size: 32px; }
+  .svc-rows .tag { font-size: 17px; }
+  .svc-rows > li.focus { padding: 0 0 22px; border-top: 0; margin-top: -8px; }
+  .svc-rows .focus .t { font-size: 22px; font-weight: 500; }
+  .tag { font-size: 14px; color: var(--muted); }
+  .dark .tag { color: var(--mist); }
+  .group h4 { font-family: var(--display); font-weight: 600; font-size: 15px; color: var(--muted); margin: 14px 0 2px; letter-spacing: -0.2px; }
+  .scrim.strong { background: linear-gradient(180deg, rgb(17 19 22 / 0.88) 0%, rgb(17 19 22 / 0.45) 42%, rgb(17 19 22 / 0.94) 100%); }
+  .steps4 { position: absolute; left: 72px; right: 72px; bottom: 72px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .steps4 .n { color: var(--accent); font-weight: 600; font-size: 14px; }
+  .steps4 .t { font-family: var(--display); font-weight: 600; font-size: 20px; margin: 4px 0 6px; letter-spacing: -0.4px; }
+  .steps4 p { font-size: 14px; line-height: 1.4; color: var(--mist); }
+  .bento { display: grid; grid-template-columns: 1.15fr 1fr; grid-template-rows: 1fr auto; gap: 16px; height: 100%; }
+  .values { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .values .card { padding: 22px; }
+  .values .t { font-family: var(--display); font-weight: 600; font-size: 20px; letter-spacing: -0.4px; margin-bottom: 6px; }
+  .pkgs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 30px; }
+  .pkgs .card { padding: 22px; display: flex; flex-direction: column; }
+  .pkgs .name { font-family: var(--display); font-weight: 600; font-size: 27px; letter-spacing: -0.8px; margin-top: 16px; }
+  .pkgs ul { margin-top: 14px; }
+  .pkgs li { border-top: 1px solid var(--line); padding: 8px 0; font-size: 14.5px; }
+  .pkgs .ink li { border-color: var(--line-dark); }
+  .work-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 14px; height: 100%; }
+  .work-side { display: grid; grid-template-rows: 1fr 1fr; gap: 14px; }
+  .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; border-top: 1px solid rgb(250 249 245 / 0.2); padding-top: 22px; margin-top: 30px; }
+  .contact-grid p { font-size: 17px; line-height: 1.45; }
+  .contact-grid .label { color: var(--accent); margin-bottom: 8px; }
+</style>
+</head>
+<body class="deck">
+
+<!-- 1 · Cover -->
+<section class="page dark on-photo">
+  <img class="photo" src="../../../public/images/hero/launch-stage.jpg" alt="" />
+  <div class="scrim"></div>
+  <div class="cover-top over">
+    <img class="logo" src="../../../public/logo-light.svg" alt="echobeam" />
+    <span class="label muted">Company profile · 2026</span>
+  </div>
+  <div class="cover-bottom over">
+    <h1 class="display" style="max-width: 15ch">We build brands and <span class="accent">bring them to life.</span></h1>
+    <div class="meta-row">
+      <span>Brand · Digital · Campaigns · Branded Merchandise &amp; Print</span>
+      <span>Lagos, Nigeria</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · About -->
+<section class="page split">
+  <div class="media"><img class="photo" src="../../../public/images/work/credo-developer/merch-box.webp" alt="" /></div>
+  <div class="copy">
+    <h2 class="h2">An independent brand studio <span class="soft">in Lagos.</span></h2>
+    <p class="body muted" style="margin-top: 22px; max-width: 30ch">Since 2018, first as Edge Media, we’ve helped businesses build brands and bring them to life, from the first idea to final delivery.</p>
+    <div class="trio">
+      <div><p class="h3">We design it</p><p class="small muted">Strategy, identity, websites and campaigns.</p></div>
+      <div><p class="h3">We produce it</p><p class="small muted">Print, merch, signage, video and event builds.</p></div>
+      <div><p class="h3">We deliver it</p><p class="small muted">Installed, set up, or sent to every door.</p></div>
+    </div>
+    <div class="foot" style="margin-top: 22px"><span>Echobeam · Company profile 2026</span><span>02</span></div>
+  </div>
+</section>
+
+<!-- 3 · What we do -->
+<section class="page dark">
+  <h2 class="h2">Four disciplines. <span class="soft">One team.</span></h2>
+  <ul class="rows svc-rows" style="margin-top: 34px">
+    <li><span class="num" style="font-size: 36px">01</span><span class="h3">Brand Strategy &amp; Identity</span><span class="tag">Positioning, naming, identity and guidelines.</span></li>
+    <li><span class="num" style="font-size: 36px">02</span><span class="h3">Digital</span><span class="tag">Websites, online shops, digital products, UI design, decks and reports.</span></li>
+    <li><span class="num" style="font-size: 36px">03</span><span class="h3">Campaigns &amp; Activations</span><span class="tag">Social, motion, out-of-home and activations.</span></li>
+    <li class="focus"><span class="tag" style="text-align: right; padding-right: 20px">↳</span><span class="t">Events</span><span class="tag">From concept to the last guest out.</span></li>
+    <li><span class="num" style="font-size: 36px">04</span><span class="h3">Branded Merchandise &amp; Print</span><span class="tag">Branded stationery, apparel and print, made to your standard.</span></li>
+    <li class="focus"><span class="tag" style="text-align: right; padding-right: 20px">↳</span><span class="t">Corporate Gifting</span><span class="tag">Gifting, handled end to end.</span></li>
+  </ul>
+  <div class="foot"><span>Echobeam · Company profile 2026</span><span>03</span></div>
+</section>
+
+<!-- 4 · Brand -->
+<section class="page split">
+  <div class="media"><img class="photo" src="../../../public/images/hero/brand-loma-shopfront.webp" alt="" /></div>
+  <div class="copy">
+    <p class="tag">01 — Brand Strategy &amp; Identity</p>
+    <h2 class="h2" style="margin-top: 14px">Clarity first. <span class="soft">Then character.</span></h2>
+    <p class="body muted" style="margin-top: 16px">Whether you are starting out or refreshing an established business, we define what you stand for, then build an identity that works on screen, in print and in person.</p>
+    <div class="grid" style="grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 8px">
+      <div class="group"><h4>Strategy</h4><ul class="hairlist one"><li>Discovery &amp; research</li><li>Positioning &amp; messaging</li><li>Naming</li></ul></div>
+      <div class="group"><h4>Identity</h4><ul class="hairlist one"><li>Visual identity</li><li>Tone of voice</li><li>Motion identity</li><li>Brand refresh</li></ul></div>
+      <div class="group"><h4>Application</h4><ul class="hairlist one"><li>Packaging design</li><li>Art &amp; photo direction</li><li>Brand guidelines</li></ul></div>
+    </div>
+    <div class="foot"><span>Echobeam · Company profile 2026</span><span>04</span></div>
+  </div>
+</section>
+
+<!-- 5 · Digital -->
+<section class="page split flip">
+  <div class="media"><img class="photo" src="../../../public/images/hero/digital-website-across-screens.jpg" alt="" /></div>
+  <div class="copy">
+    <p class="tag">02 — Digital</p>
+    <h2 class="h2" style="margin-top: 14px">Your brand, <span class="soft">working online.</span></h2>
+    <p class="body muted" style="margin-top: 16px">We design the screens, build the software and test the journeys people take through your website or digital product. We also design pitch decks, company profiles and reports.</p>
+    <ul class="hairlist" style="margin-top: 26px">
+      <li>Websites &amp; landing pages</li><li>Online shops</li>
+      <li>Digital product design &amp; build</li><li>Content management</li>
+      <li>Web &amp; app interface design</li><li>Pitch decks &amp; presentations</li>
+      <li>Company profiles &amp; reports</li><li>Website care &amp; hosting</li>
+    </ul>
+    <div class="foot"><span>Echobeam · Company profile 2026</span><span>05</span></div>
+  </div>
+</section>
+
+<!-- 6 · Campaigns -->
+<section class="page split">
+  <div class="media"><img class="photo" src="../../../public/images/hero/campaigns-street-billboard.webp" alt="" /></div>
+  <div class="copy">
+    <p class="tag">03 — Campaigns &amp; Activations</p>
+    <h2 class="h2" style="margin-top: 14px">Seen, shared <span class="soft">and remembered.</span></h2>
+    <p class="body muted" style="margin-top: 16px">One idea carried across your feed, your billboard, your vehicles and your stand — designed, produced and installed by one team.</p>
+    <ul class="hairlist" style="margin-top: 26px">
+      <li>Campaign concepts</li><li>Social content &amp; planning</li>
+      <li>Social management &amp; paid ads</li><li>Motion &amp; brand video</li>
+      <li>Billboards &amp; out-of-home</li><li>Vehicle &amp; booth branding</li>
+      <li>Print &amp; installation</li><li>Events &amp; launches</li>
+    </ul>
+    <div class="foot"><span>Echobeam · Company profile 2026</span><span>06</span></div>
+  </div>
+</section>
+
+<!-- 7 · Events (under Campaigns) -->
+<section class="page dark on-photo">
+  <img class="photo" src="../../../public/images/hero/events-innovateai-original.webp" alt="" />
+  <div class="scrim strong"></div>
+  <div class="over">
+    <p class="tag">03 — Campaigns &amp; Activations · Events</p>
+    <h2 class="h2" style="margin-top: 14px; max-width: 16ch">From concept to <span class="soft">the last guest out.</span></h2>
+    <p class="body muted" style="margin-top: 14px; max-width: 46ch">Launches, conferences and meetups, staff events, pop-ups and roadshows — planned, branded, produced and run.</p>
+  </div>
+  <div class="steps4 over">
+    <div class="glass"><p class="n">01</p><p class="t">Strategy &amp; planning</p><p>Goal, concept and theme, then budget, schedule and running order.</p></div>
+    <div class="glass"><p class="n">02</p><p class="t">Design &amp; production</p><p>Stage, booths, signs, printed materials and guest kits.</p></div>
+    <div class="glass"><p class="n">03</p><p class="t">Venue &amp; suppliers</p><p>Venue team, caterers, sound and lighting, ushers and media.</p></div>
+    <div class="glass"><p class="n">04</p><p class="t">On the day</p><p>Setup, guest flow and timings, through to pack-down.</p></div>
+  </div>
+  <div class="foot over"><span>Echobeam · Company profile 2026</span><span>07</span></div>
+</section>
+
+<!-- 8 · Branded Merchandise & Print -->
+<section class="page split flip">
+  <div class="media"><img class="photo" src="../../../public/images/merch-selection/hero-kit.webp" alt="" /></div>
+  <div class="copy">
+    <p class="tag">04 — Branded Merchandise &amp; Print</p>
+    <h2 class="h2" style="margin-top: 14px">Things people <span class="soft">actually keep.</span></h2>
+    <p class="body muted" style="margin-top: 16px">We design, produce and deliver branded apparel, welcome kits and print for your team, your customers and your events.</p>
+    <ul class="hairlist" style="margin-top: 26px">
+      <li>Business stationery</li><li>Brochures &amp; flyers</li>
+      <li>Event stationery</li><li>Branded apparel</li>
+      <li>Bags, bottles &amp; pens</li><li>Notepads &amp; calendars</li>
+      <li>Signage &amp; roll-ups</li><li>Corporate gift kits</li>
+    </ul>
+    <div class="foot"><span>Echobeam · Company profile 2026</span><span>08</span></div>
+  </div>
+</section>
+
+<!-- 9 · Corporate Gifting (under Merch & Print) -->
+<section class="page dark on-photo">
+  <img class="photo" src="../../../public/images/merch-selection/gift-link.webp" alt="" />
+  <div class="scrim strong"></div>
+  <div class="over">
+    <p class="tag">04 — Branded Merchandise &amp; Print · Corporate Gifting</p>
+    <h2 class="h2" style="margin-top: 14px; max-width: 14ch">Gifting, <span class="soft">handled end to end.</span></h2>
+    <p class="body muted" style="margin-top: 14px; max-width: 46ch">Tell us who it is for and when. We design the kit, pack it, store your stock, send it on schedule and deliver to each recipient — then report back.</p>
+  </div>
+  <div class="steps4 over">
+    <div class="glass"><p class="n">01</p><p class="t">Design the kit</p><p>Items, packaging and messaging that fit your brand.</p></div>
+    <div class="glass"><p class="n">02</p><p class="t">Pack &amp; store</p><p>Assembled, personalised and stored with us.</p></div>
+    <div class="glass"><p class="n">03</p><p class="t">Send</p><p>On schedule — new hires, birthdays, festive seasons.</p></div>
+    <div class="glass"><p class="n">04</p><p class="t">Deliver &amp; report</p><p>To every door, with tracking and a report.</p></div>
+  </div>
+  <div class="foot over"><span>Echobeam · Company profile 2026</span><span>09</span></div>
+</section>
+
+<!-- 10 · Selected work: Credo -->
+<section class="page">
+  <div class="row between end">
+    <div>
+      <p class="tag">Selected work · Credo · 2026</p>
+      <h2 class="h2" style="margin-top: 12px">Credo Developer Meetup, <span class="soft">Lagos.</span></h2>
+    </div>
+    <p class="small muted" style="max-width: 44ch; text-align: right">We planned and delivered Credo’s first developer meetup in Lagos, from the venue setup and event print to the merchandise boxes attendees took home.</p>
+  </div>
+  <div class="work-grid" style="height: 430px; margin-top: 26px">
+    <div class="rounded"><img class="photo" src="../../../public/images/work/credo-developer/meetup.webp" alt="" /></div>
+    <div class="work-side">
+      <div class="rounded"><img class="photo" src="../../../public/images/work/credo-developer/merch-box.webp" alt="" /></div>
+      <div class="rounded"><img class="photo" src="../../../public/images/work/credo-developer/printed-materials.webp" alt="" /></div>
+    </div>
+  </div>
+  <div class="row between center" style="margin-top: 18px">
+    <div class="pills small"><span class="pill">Strategy</span><span class="pill">Events</span><span class="pill">Print</span><span class="pill">Merchandise</span><span class="pill">Developer kits</span></div>
+    <span class="small muted">Fortune Towers, Victoria Island · 12 November 2026</span>
+  </div>
+</section>
+
+<!-- 11 · Approach & values -->
+<section class="page">
+  <div class="bento">
+    <div class="card ink" style="padding: 36px; display: flex; flex-direction: column; justify-content: space-between">
+      <h2 class="h2">Strategy, design, digital and production <span class="accent">under one roof.</span></h2>
+      <p class="body" style="color: var(--mist)">A one-off job, a monthly retainer or a full brand launch: one team takes it from the first idea to final delivery.</p>
+    </div>
+    <div class="rounded"><img class="photo" src="../../../public/images/work/credo-developer/community.webp" alt="" /></div>
+    <div class="values">
+      <div class="card"><p class="t">We bring energy</p><p class="small muted">Real enthusiasm for ideas, and we listen to every voice in the room.</p></div>
+      <div class="card"><p class="t">We have talent</p><p class="small muted">A team that grows together and pushes further on every brief.</p></div>
+      <div class="card"><p class="t">We are authentic</p><p class="small muted">Open, honest and down to earth. No pretending.</p></div>
+      <div class="card"><p class="t">We build connections</p><p class="small muted">We become part of your team, and partnerships become friendships.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · Packages -->
+<section class="page">
+  <h2 class="h2">Ways to work with us. <span class="soft">Pick the shape that fits.</span></h2>
+  <div class="pkgs">
+    <div class="card"><span class="chip small" style="align-self: flex-start">3–4 weeks</span><p class="name">Brand Starter</p><p class="small muted">New businesses and small teams</p>
+      <ul><li>Logo, colours &amp; type</li><li>Mini brand guidelines</li><li>Stationery set</li><li>Social media templates</li></ul></div>
+    <div class="card ink"><span class="chip small" style="align-self: flex-start">Most popular · 8–12 weeks</span><p class="name">Brand Launch</p><p class="small" style="color: var(--mist)">Growing companies and rebrands</p>
+      <ul><li>Discovery &amp; positioning</li><li>Full identity &amp; guidelines</li><li>Motion logo</li><li>Website design &amp; build</li><li>Launch merch kit</li></ul></div>
+    <div class="card"><span class="chip small" style="align-self: flex-start">Monthly</span><p class="name">Brand Partner</p><p class="small muted">Teams that need ongoing support</p>
+      <ul><li>Ongoing design support</li><li>Social media management</li><li>Motion content</li><li>Print &amp; gifting on demand</li></ul></div>
+    <div class="card"><span class="chip small" style="align-self: flex-start">Monthly</span><p class="name">Gifting Partner</p><p class="small muted">HR and marketing teams that gift often</p>
+      <ul><li>Stock stored with us</li><li>Kits on demand</li><li>Scheduled sends</li><li>Delivery to each recipient</li><li>Monthly report</li></ul></div>
+  </div>
+  <p class="small muted" style="margin-top: 20px">Need just one thing? Every service is also available as a one-off project, quoted per job.</p>
+  <div class="foot"><span>Echobeam · Company profile 2026</span><span>12</span></div>
+</section>
+
+<!-- 13 · Sectors & clients -->
+<section class="page dark">
+  <h2 class="h2">Brands across <span class="soft">every sector.</span></h2>
+  <div class="pills body" style="margin-top: 34px; max-width: 1000px">
+    <span class="pill">Fintech &amp; Payments</span><span class="pill">Banking &amp; Insurance</span><span class="pill">Real Estate</span>
+    <span class="pill">Beauty &amp; Retail</span><span class="pill">Food &amp; Hospitality</span><span class="pill">Education</span>
+    <span class="pill">Healthcare</span><span class="pill">Events &amp; Weddings</span><span class="pill">Non-profits</span>
+  </div>
+  <div style="position: absolute; left: 72px; right: 72px; bottom: 84px">
+    <p class="label accent">Selected clients</p>
+    <div class="row" style="flex-wrap: wrap; gap: 14px 46px; margin-top: 18px">
+      <span class="h3">eTranzact</span><span class="h3">Credo</span><span class="h3">Beauty Hut</span>
+      <span class="h3">Arlington Insurance Brokers</span><span class="h3">Brisktrade</span><span class="h3">Paylode</span>
+    </div>
+  </div>
+  <div class="foot"><span>Echobeam · Company profile 2026</span><span>13</span></div>
+</section>
+
+<!-- 14 · Contact -->
+<section class="page dark on-photo">
+  <img class="photo" src="../../../public/images/stock/lagos-lagoon-dusk.jpg" alt="" />
+  <div class="scrim"></div>
+  <div class="cover-top over">
+    <img class="logo" src="../../../public/logo-light.svg" alt="echobeam" />
+    <span class="label muted">Company profile · 2026</span>
+  </div>
+  <div class="cover-bottom over">
+    <h2 class="display">Let’s build <span class="accent">something.</span></h2>
+    <div class="contact-grid">
+      <div><p class="label">Talk to us</p><p>+234 814 073 4966</p><p>info@echobeamdigital.com</p></div>
+      <div><p class="label">Online</p><p>echobeamdigital.com</p><p>@echobeamprint</p></div>
+      <div><p class="label">Studio</p><p>103 Bajulaye Road,<br />Shomolu, Lagos, Nigeria</p></div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

@@ -43,7 +43,7 @@ Next.js ships version-matched docs in `node_modules/next/dist/docs/`. Read those
 | Services strategy | `docs/service-model.md` |
 | Sitemap, architecture, hosting | `docs/site-architecture.md` |
 | Contact form → Zoho mail + Google Sheet | `docs/contact-form-setup.md` |
-| Company profile 2026 (PDF + PPTX) | `docs/profile/` |
+| Company profile 2026 + sales templates (outbound offer targeted / year-end, proposal), HTML → PDF | `docs/documents/` (PDFs in `pdf/`, render with `node docs/documents/render.mjs`). `docs/profile/` is the old version |
 | Worklog (dated history) | `docs/WORKLOG.md` |
 | Spare licensed images (not deployed) | `assets/unused/` |
 | Claude's memory snapshot | `docs/claude-memory/` |
@@ -143,7 +143,8 @@ The full spec is in `brand/echobeam-design-language.md`. In short:
 **Open:**
 - [ ] Branded Merchandise & Print images: the owner wants them closer to WiiCreate's look. Their photos are product-forward and use brand colours, so source similar licensed images from Magnific, or generate them there. The current Kits & packaging photo is the weakest.
 - [ ] Optional: "from ₦X" prices or minimum order quantities per range category, once the owner gives the numbers.
-- [ ] The local 2026 profile PDF and PPTX use the approved name. Sync the [hosted Claude deck](https://claude.ai/artifact/Y5Y25KTBAnUUhwvEE59eW7) before using it for future exports.
+- [ ] The profile now lives in `docs/documents/` and matches the website. The old `docs/profile/` PDF/PPTX and the [hosted Claude deck](https://claude.ai/artifact/Y5Y25KTBAnUUhwvEE59eW7) are out of date: don't export from them. Delete them only with the owner's approval.
+- [ ] Sales templates: the owner to fill in starting prices (`from ₦[ ]`) and production lead time in the outbound offers.
 - [ ] Owner actions:
   - Purge the Cloudflare cache after deploys.
   - Set the Zoho and Sheet env vars in Aeroplane.
